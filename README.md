@@ -125,9 +125,12 @@ backrooms.zone/
 ├── render.yaml      # Render deployment config
 ├── backrooms.db     # SQLite database (created on first run)
 └── static/
+    ├── retro.css         # The shared window: menus, buttons, dialogs
+    ├── retro.js          # The shared token, registry calls and menu bar
     ├── index.html        # The registry homepage (circa 1996)
     ├── go.html           # Door transition page
     ├── settings.html     # Reality depth and level seed
+    ├── manage-doors.html # Doors of the rooms you own
     └── found-a-room.html # Room submission form
 ```
 

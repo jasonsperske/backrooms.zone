@@ -1,0 +1,160 @@
+/* The window every page lives in. Page-specific styles stay in each page. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex; flex-direction: column; min-height: 100vh;
+  background-color: #c0c0c0; color: #000000;
+  font-family: "Arial", "Helvetica", sans-serif; font-size: 13px;
+}
+a         { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:focus-visible { outline: 1px dotted currentColor; outline-offset: 2px; }
+
+/* ---- title bars ---- */
+#titlebar, #dialog-titlebar {
+  background: #000080; color: #ffffff;
+  font-family: "Press Start 2P", monospace; font-size: 10px;
+  padding: 4px 6px; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  user-select: none;
+}
+#dialog-titlebar { font-size: 9px; }
+#titlebar > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+#titlebar .btns { display: flex; gap: 3px; }
+#titlebar .btn, #dialog-titlebar .btn {
+  width: 16px; height: 14px; flex-shrink: 0; position: relative;
+  background: #c0c0c0; color: #000;
+  border: 2px solid; border-color: #ffffff #808080 #808080 #ffffff;
+  font-family: "Arial", sans-serif; font-size: 8px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+  cursor: default; text-decoration: none;
+}
+#dialog-titlebar a.btn:active { border-color: #808080 #ffffff #ffffff #808080; }
+#dialog-titlebar a.btn:focus-visible { outline: 1px dotted #fff; }
+#dialog-titlebar a.btn::after { content: ""; position: absolute; inset: -12px; } /* easier to tap */
+
+/* ---- menu bar ---- */
+#menubar {
+  background: #c0c0c0; border-bottom: 1px solid #808080;
+  padding: 2px 4px; font-size: 12px;
+  display: flex; position: relative; z-index: 100;
+}
+.menu-item { position: relative; }
+.menu-label {
+  display: block; padding: 2px 8px;
+  cursor: default; white-space: nowrap; user-select: none; outline: none;
+}
+.menu-label:hover, .menu-label:focus-visible,
+.menu-item.open > .menu-label { background: #000080; color: #fff; }
+.menu-dropdown {
+  display: none; position: absolute; top: 100%; left: 0;
+  min-width: 180px; background: #c0c0c0;
+  border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: 2px 2px 0 #000; z-index: 200; padding: 2px 0;
+}
+.menu-item.open > .menu-dropdown { display: block; }
+.menu-dropdown .entry {
+  display: flex; align-items: center; padding: 3px 20px 3px 24px;
+  cursor: default; white-space: nowrap; font-size: 12px;
+  color: #000; text-decoration: none; user-select: none; outline: none;
+}
+.menu-dropdown .entry:hover, .menu-dropdown .entry:focus { background: #000080; color: #fff; }
+.menu-dropdown .entry.disabled,
+.menu-dropdown .entry.disabled:hover { background: transparent; color: #808080; text-shadow: 1px 1px 0 #fff; }
+.menu-dropdown .shortcut { margin-left: auto; padding-left: 24px; opacity: 0.7; font-size: 11px; }
+.menu-sep { border: none; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
+
+/* ---- address bar ---- */
+#addressbar {
+  background: #c0c0c0; border-bottom: 2px solid #808080;
+  padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 12px;
+}
+#addressbar input {
+  flex: 1; min-width: 0; background: #ffffff;
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+  padding: 1px 4px; font-size: 12px; font-family: "Arial", sans-serif; outline: none;
+}
+
+/* ---- marquee ---- */
+.marquee-wrap {
+  background: #000080; color: #ffff00;
+  font-family: "VT323", monospace; font-size: 16px; padding: 3px 0; overflow: hidden;
+}
+
+/* ---- dialog window ---- */
+#window {
+  width: calc(100% - 16px); max-width: 520px; margin: 14px auto;
+  border: 2px solid; border-color: #ffffff #808080 #808080 #ffffff;
+}
+#dialog-body {
+  background: #c0c0c0; padding: 16px;
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+}
+
+/* ---- insets ---- */
+.owner-box, .result-msg {
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+  font-family: "VT323", monospace;
+}
+.owner-box { padding: 6px 8px; margin-bottom: 14px; font-size: 16px; }
+.owner-box .label {
+  font-family: "Press Start 2P", monospace; font-size: 8px; line-height: 1.5;
+  color: #000080; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px;
+}
+.owner-box .value { word-break: break-all; }
+.result-msg { display: none; padding: 8px 10px; margin-top: 12px; font-size: 17px; overflow-wrap: anywhere; }
+.result-msg.ok, .result-msg.err { display: block; }
+.result-msg.ok  { color: #006400; }
+.result-msg.err { color: #8b0000; }
+
+/* ---- form elements ---- */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; margin-bottom: 3px; }
+.field .hint { font-size: 11px; color: #444; }
+.req { color: #8b0000; }
+.field input, .field textarea {
+  width: 100%; background: #ffffff; color: #000;
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+  padding: 3px 5px; font-size: 13px; font-family: "Arial", sans-serif; outline: none;
+}
+.field textarea { resize: vertical; min-height: 60px; }
+.field input:focus, .field textarea:focus { outline: 1px dotted #000; }
+
+/* ---- buttons ---- */
+.btn-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.win-btn {
+  font-family: "Arial", sans-serif; font-size: 12px;
+  background: #c0c0c0; color: #000;
+  border: 2px solid; border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 4px 20px; min-width: 80px;
+  cursor: default; outline: none; white-space: nowrap;
+}
+.win-btn:active:enabled { border-color: #808080 #ffffff #ffffff #808080; transform: translate(1px, 1px); }
+.win-btn.default { border: 2px solid #000; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080; }
+.win-btn.danger { color: #8b0000; }
+.win-btn:focus { outline: 1px dotted #000; outline-offset: -4px; }
+.win-btn:disabled { color: #808080; text-shadow: 1px 1px 0 #fff; }
+
+/* ---- status bar ---- */
+#statusbar {
+  position: sticky; bottom: 0; z-index: 50; margin-top: auto;
+  background: #c0c0c0; border-top: 2px solid #808080;
+  padding: 2px 8px; font-size: 11px; display: flex; gap: 4px;
+}
+#statusbar .cell {
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+  padding: 1px 8px; white-space: nowrap;
+}
+#statusbar .cell.wide { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- narrow screens and fingers ---- */
+@media (max-width: 480px) {
+  .menu-item:nth-last-child(-n+2) > .menu-dropdown { left: auto; right: 0; }
+}
+@media (pointer: coarse) {
+  .menu-label { padding: 8px; }
+  .menu-dropdown .entry { padding-top: 9px; padding-bottom: 9px; }
+  .win-btn { padding-top: 9px; padding-bottom: 9px; }
+  .field input, .field textarea { font-size: 16px; } /* smaller makes iOS zoom in */
+}

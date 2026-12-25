@@ -5,98 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Backrooms Zone -- Manage Doors</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/retro.css" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: #c0c0c0;
-      color: #000000;
-      font-family: "Arial", "Helvetica", sans-serif;
-      font-size: 13px;
-    }
-
-    /* ---- title bar ---- */
-    #titlebar {
-      background: #000080;
-      color: #ffffff;
-      font-family: "Press Start 2P", monospace;
-      font-size: 10px;
-      padding: 4px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-    #titlebar .btns { display: flex; gap: 3px; }
-    #titlebar .btn {
-      width: 16px; height: 14px;
-      background: #c0c0c0;
-      border-top: 2px solid #ffffff;
-      border-left: 2px solid #ffffff;
-      border-right: 2px solid #808080;
-      border-bottom: 2px solid #808080;
-      font-size: 8px; color: #000;
-      display: flex; align-items: center; justify-content: center;
-      cursor: default; font-family: "Arial", sans-serif; font-weight: bold;
-    }
-
-    /* ---- menu bar ---- */
-    #menubar {
-      background: #c0c0c0;
-      border-bottom: 1px solid #808080;
-      padding: 2px 4px;
-      font-size: 12px;
-      display: flex;
-      position: relative;
-      z-index: 100;
-    }
-    .menu-item { position: relative; }
-    .menu-item > .menu-label {
-      display: block; padding: 2px 8px;
-      cursor: default; white-space: nowrap; user-select: none;
-    }
-    .menu-item > .menu-label u { text-decoration: underline; }
-    .menu-item > .menu-label:hover,
-    .menu-item.open > .menu-label { background: #000080; color: #fff; }
-    .menu-dropdown {
-      display: none; position: absolute; top: 100%; left: 0;
-      min-width: 180px; background: #c0c0c0;
-      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
-      border-right: 2px solid #404040; border-bottom: 2px solid #404040;
-      box-shadow: 2px 2px 0 #000; z-index: 200; padding: 2px 0;
-    }
-    .menu-item.open > .menu-dropdown { display: block; }
-    .menu-dropdown .entry {
-      display: flex; align-items: center;
-      padding: 3px 20px 3px 24px;
-      cursor: default; white-space: nowrap; font-size: 12px;
-      color: #000; user-select: none;
-    }
-    .menu-dropdown .entry:hover { background: #000080; color: #fff; }
-    .menu-dropdown .entry.disabled { color: #808080; }
-    .menu-dropdown .entry.disabled:hover { background: transparent; color: #808080; }
-    .menu-dropdown .entry a { color: inherit; text-decoration: none; display: contents; }
-    .menu-sep { border: none; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
-
-    /* ---- address bar ---- */
-    #addressbar {
-      background: #c0c0c0; border-bottom: 2px solid #808080;
-      padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 12px;
-    }
-    #addressbar label { white-space: nowrap; }
-    #addressbar input {
-      flex: 1; background: #ffffff;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 1px 4px; font-size: 12px; font-family: "Arial", sans-serif; outline: none;
-    }
-
-    /* ---- marquee ---- */
-    .marquee-wrap {
-      background: #000080; color: #ffff00;
-      font-family: "VT323", monospace; font-size: 16px; padding: 3px 0; overflow: hidden;
-    }
-
     /* ---- layout ---- */
     #layout {
       display: flex;
@@ -115,11 +26,6 @@
       border-bottom: 2px solid #808080;
       margin-right: 10px;
     }
-    #rooms-panel .panel-title {
-      background: #000080; color: #fff;
-      font-family: "Press Start 2P", monospace; font-size: 8px;
-      padding: 4px 8px; letter-spacing: 0.08em;
-    }
     #rooms-panel .panel-body {
       background: #ffffff;
       border-top: 2px solid #808080; border-left: 2px solid #808080;
@@ -128,6 +34,8 @@
       padding: 4px 0;
     }
     .room-item {
+      display: block; width: 100%; text-align: left;
+      background: none; border: none; color: inherit; font-family: inherit;
       padding: 4px 8px;
       cursor: default;
       user-select: none;
@@ -135,6 +43,7 @@
       line-height: 1.4;
       word-break: break-all;
     }
+    .room-item:focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
     .room-item:hover { background: #000080; color: #fff; }
     .room-item.selected { background: #000080; color: #fff; }
     .room-item .room-name {
@@ -148,21 +57,21 @@
       display: block;
     }
     #rooms-empty {
-      padding: 8px; color: #808080; font-size: 12px; font-style: italic;
+      padding: 8px; color: #444; font-size: 12px; font-style: italic; line-height: 1.6;
     }
 
     /* ---- doors panel ---- */
     #doors-panel {
-      flex: 1;
+      flex: 1; min-width: 0;
       border-top: 2px solid #ffffff;
       border-left: 2px solid #ffffff;
       border-right: 2px solid #808080;
       border-bottom: 2px solid #808080;
     }
-    #doors-panel .panel-title {
+    .panel-title {
       background: #000080; color: #fff;
-      font-family: "Press Start 2P", monospace; font-size: 8px;
-      padding: 4px 8px; letter-spacing: 0.08em;
+      font-family: "Press Start 2P", monospace; font-size: 8px; line-height: 1.5;
+      padding: 4px 8px; letter-spacing: 0.08em; overflow-wrap: anywhere;
     }
     #doors-panel .panel-body {
       background: #c0c0c0;
@@ -171,7 +80,7 @@
       padding: 12px;
     }
     #no-room-msg {
-      color: #808080; font-style: italic; font-size: 12px;
+      color: #444; font-style: italic; font-size: 12px;
     }
 
     /* ---- door list ---- */
@@ -185,10 +94,10 @@
       border-top: 2px solid #808080; border-left: 2px solid #808080;
       border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
     }
-    .door-row .door-info { flex: 1; }
+    .door-row .door-info { flex: 1; min-width: 0; }
     .door-row .door-id {
-      font-family: "Press Start 2P", monospace; font-size: 7px;
-      color: #000080; white-space: nowrap; margin-bottom: 3px;
+      font-family: "Press Start 2P", monospace; font-size: 8px; line-height: 1.5;
+      color: #000080; overflow-wrap: anywhere; margin-bottom: 3px;
     }
     .door-row .door-label { font-weight: bold; font-size: 13px; }
     .door-row .door-dest {
@@ -197,103 +106,52 @@
     .door-row .door-dest.none { color: #808080; font-style: italic; }
     .door-row .door-actions { display: flex; flex-direction: column; gap: 4px; }
 
-    /* ---- add door form ---- */
-    #add-door-section {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 2px solid #808080;
-      border-bottom: 1px solid #ffffff;
-    }
-    #add-door-section h3 {
-      font-family: "Press Start 2P", monospace; font-size: 8px;
-      color: #000080; margin-bottom: 10px; letter-spacing: 0.08em;
-    }
+    .door-row .door-id code { font-size: 11px; }
+    .door-row .result-msg { font-size: 16px; padding: 4px 6px; margin-top: 6px; }
 
-    /* ---- form elements ---- */
+    /* ---- sections under the door list ---- */
+    .section { margin-top: 12px; padding-top: 10px; border-top: 2px solid #808080; box-shadow: inset 0 1px 0 #ffffff; }
+    .section h3, .section summary {
+      font-family: "Press Start 2P", monospace; font-size: 8px; line-height: 1.5; font-weight: bold;
+      color: #000080; letter-spacing: 0.08em;
+    }
+    .section h3, .section[open] summary { margin-bottom: 10px; }
+    .section p { font-size: 12px; line-height: 1.6; margin-bottom: 6px; }
+    .section summary { display: flex; align-items: center; gap: 8px; cursor: default; user-select: none; list-style: none; }
+    .section summary::-webkit-details-marker { display: none; }
+    .section summary::before { /* tree-view expander */
+      content: "+"; width: 13px; height: 13px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; color: #000; border: 1px solid #808080;
+      font: 11px/1 "Courier New", monospace;
+    }
+    .section[open] summary::before { content: "-"; }
+    .section summary:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+
+    /* ---- tighter than the dialogs ---- */
     .field { margin-bottom: 8px; }
-    .field label {
-      display: block; font-size: 12px; margin-bottom: 2px;
-    }
-    .field input[type="text"],
-    .field input[type="url"] {
-      width: 100%;
-      background: #ffffff;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 3px 5px;
-      font-size: 13px; font-family: "Arial", sans-serif;
-      outline: none; color: #000;
-    }
-    .field input:focus { outline: 1px dotted #000; }
-
-    /* ---- buttons ---- */
-    .win-btn {
-      font-family: "Arial", sans-serif; font-size: 11px;
-      background: #c0c0c0; color: #000;
-      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
-      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
-      padding: 3px 10px;
-      cursor: default; outline: none; white-space: nowrap;
-    }
-    .win-btn:active {
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 4px 9px 2px 11px;
-    }
-    .win-btn:focus { outline: 1px dotted #000; outline-offset: -4px; }
-    .win-btn.danger { color: #8b0000; }
-    .win-btn:disabled { color: #808080; }
-
-    .btn-row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
-
-    /* ---- owner box ---- */
-    .owner-box {
-      background: #c0c0c0;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 6px 8px; margin-bottom: 10px;
-      font-family: "VT323", monospace; font-size: 15px;
-    }
-    .owner-box .label {
-      font-family: "Press Start 2P", monospace; font-size: 7px;
-      color: #000080; text-transform: uppercase; letter-spacing: 0.1em;
-      margin-bottom: 2px;
-    }
-    .owner-box .value { word-break: break-all; }
-
-    /* ---- result ---- */
-    .result-msg {
-      font-family: "VT323", monospace; font-size: 16px;
-      padding: 4px 6px; margin-top: 6px;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-    }
-    .result-msg.ok  { color: #006400; }
-    .result-msg.err { color: #8b0000; }
-
-    /* ---- status bar ---- */
-    #statusbar {
-      background: #c0c0c0; border-top: 2px solid #808080;
-      padding: 2px 8px; font-size: 11px; display: flex; gap: 4px;
-    }
-    #statusbar .cell {
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 1px 8px;
-    }
-    #statusbar .cell.wide { flex: 1; }
+    .btn-row { margin-top: 8px; gap: 6px; }
+    .owner-box { margin-bottom: 10px; }
+    .win-btn { font-size: 11px; padding-left: 10px; padding-right: 10px; min-width: 0; }
+    #f-import-json { font-family: monospace; font-size: 12px; }
 
     /* ---- code hint ---- */
     .code-hint {
       font-family: "VT323", monospace; font-size: 15px;
       background: #000; color: #00ff00;
-      padding: 4px 8px; margin-top: 4px;
+      padding: 4px 8px; margin: 4px 0 8px;
       border: 1px solid #008000;
-      word-break: break-all;
+      white-space: pre-wrap; overflow-wrap: anywhere;
     }
 
-    a { color: #0000ee; }
-    a:visited { color: #551a8b; }
+    @media (max-width: 700px) {
+      #layout { flex-direction: column; align-items: stretch; margin: 8px; }
+      #rooms-panel { width: auto; margin: 0 0 10px; }
+      #rooms-panel .panel-body { min-height: 0; max-height: 180px; overflow-y: auto; }
+      .door-row { flex-direction: column; align-items: stretch; }
+      .door-row .door-info { flex: none; }
+      .door-row .door-actions { flex-direction: row; justify-content: flex-end; }
+    }
   </style>
 </head>
 <body>
@@ -301,7 +159,7 @@
 <!-- title bar -->
 <div id="titlebar">
   <span>&#x1F5A5; Backrooms Zone -- Manage Room Doors -- Netscape Navigator</span>
-  <span class="btns">
+  <span class="btns" aria-hidden="true">
     <span class="btn">_</span>
     <span class="btn">&#9633;</span>
     <span class="btn">&#x2715;</span>
@@ -309,7 +167,7 @@
 </div>
 
 <!-- menu bar -->
-<div id="menubar">
+<div id="menubar" role="menubar">
 
   <div class="menu-item" data-menu="file">
     <span class="menu-label"><u>F</u>ile</span>
@@ -321,7 +179,7 @@
       <div class="entry disabled">Save Page As... <span class="shortcut">Ctrl+S</span></div>
       <div class="entry disabled">Send Page...</div>
       <hr class="menu-sep" />
-      <div class="entry disabled">Print... <span class="shortcut">Ctrl+P</span></div>
+      <div class="entry" data-action="print">Print... <span class="shortcut">Ctrl+P</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">Close <span class="shortcut">Ctrl+W</span></div>
     </div>
@@ -336,19 +194,19 @@
       <div class="entry disabled">Copy <span class="shortcut">Ctrl+C</span></div>
       <div class="entry disabled">Paste <span class="shortcut">Ctrl+V</span></div>
       <hr class="menu-sep" />
-      <div class="entry disabled">Select All <span class="shortcut">Ctrl+A</span></div>
+      <div class="entry" data-action="selectall">Select All <span class="shortcut">Ctrl+A</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">Find in Page... <span class="shortcut">Ctrl+F</span></div>
       <div class="entry disabled">Find Again <span class="shortcut">Ctrl+G</span></div>
       <hr class="menu-sep" />
-      <div class="entry"><a href="/settings.html">Preferences...</a></div>
+      <a class="entry" href="/settings.html">Preferences...</a>
     </div>
   </div>
 
   <div class="menu-item" data-menu="view">
     <span class="menu-label"><u>V</u>iew</span>
     <div class="menu-dropdown">
-      <div class="entry disabled">Reload <span class="shortcut">Ctrl+R</span></div>
+      <div class="entry" data-action="reload">Reload <span class="shortcut">Ctrl+R</span></div>
       <div class="entry disabled">Stop <span class="shortcut">Esc</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">&#10003;&nbsp; Toolbar</div>
@@ -363,9 +221,9 @@
   <div class="menu-item" data-menu="go">
     <span class="menu-label"><u>G</u>o</span>
     <div class="menu-dropdown">
-      <div class="entry disabled">Back <span class="shortcut">Alt+&#8592;</span></div>
-      <div class="entry disabled">Forward <span class="shortcut">Alt+&#8594;</span></div>
-      <div class="entry disabled">Home</div>
+      <div class="entry" data-action="back">Back <span class="shortcut">Alt+&#8592;</span></div>
+      <div class="entry" data-action="forward">Forward <span class="shortcut">Alt+&#8594;</span></div>
+      <a class="entry" href="/">Home</a>
       <hr class="menu-sep" />
       <div class="entry disabled">Search the Web...</div>
     </div>
@@ -374,8 +232,8 @@
   <div class="menu-item" data-menu="rooms">
     <span class="menu-label"><u>R</u>ooms</span>
     <div class="menu-dropdown">
-      <div class="entry"><a href="/found-a-room.html">Found a Room...</a></div>
-      <div class="entry"><a href="/manage-doors.html">Manage Doors...</a></div>
+      <a class="entry" href="/found-a-room.html">Found a Room...</a>
+      <a class="entry" href="/manage-doors.html">Manage Doors...</a>
       <hr class="menu-sep" />
       <div class="entry disabled">Browse All Rooms</div>
     </div>
@@ -388,7 +246,7 @@
       <div class="entry disabled">Release Notes</div>
       <div class="entry disabled">How to Get Support</div>
       <hr class="menu-sep" />
-      <div class="entry"><a href="https://github.com/jasonsperske/backrooms.zone" target="_blank">About Backrooms Zone...</a></div>
+      <a class="entry" href="https://github.com/jasonsperske/backrooms.zone" target="_blank">About Backrooms Zone...</a>
     </div>
   </div>
 
@@ -396,8 +254,8 @@
 
 <!-- address bar -->
 <div id="addressbar">
-  <label>Location:</label>
-  <input type="text" value="http://backrooms.zone/manage-doors.html" readonly />
+  <label for="location">Location:</label>
+  <input type="text" id="location" value="http://backrooms.zone/manage-doors.html" readonly />
 </div>
 
 <!-- marquee -->
@@ -409,7 +267,7 @@
 </div>
 
 <!-- main layout -->
-<div id="layout">
+<main id="layout">
 
   <!-- rooms list -->
   <div id="rooms-panel">
@@ -429,472 +287,361 @@
         <div class="value" id="token-display">loading...</div>
       </div>
 
-      <div id="no-room-msg">Select a room on the left to manage its doors.</div>
+      <div id="no-room-msg">Select a room to manage its doors.</div>
 
-      <div id="doors-content" style="display:none">
+      <div id="doors-content" hidden>
 
         <div id="selected-room-info" style="margin-bottom:10px">
-          <span style="font-family:'Press Start 2P',monospace;font-size:7px;color:#000080">ROOM: </span>
+          <span style="font-family:'Press Start 2P',monospace;font-size:8px;color:#000080">ROOM: </span>
           <span id="selected-room-url" style="font-size:12px;word-break:break-all"></span>
         </div>
 
         <div id="door-list"></div>
-        <div id="door-list-empty" style="color:#808080;font-style:italic;font-size:12px;display:none">
+        <div id="door-list-empty" style="color:#444;font-style:italic;font-size:12px" hidden>
           No doors defined for this room yet.
         </div>
 
-        <div id="add-door-section">
+        <div class="section">
           <h3>ADD A DOOR</h3>
-          <form id="add-door-form" onsubmit="addDoor(event)">
+          <form id="add-door-form">
             <div class="field">
-              <label for="f-game-door-id">Game Door ID <span style="color:#8b0000">*</span> <span style="font-size:10px;color:#444">(your engine's identifier, e.g. "door-west-0-7")</span>:</label>
+              <label for="f-game-door-id">Game Door ID <span class="req">*</span> <span class="hint">(your engine's identifier, e.g. "door-west-0-7")</span>:</label>
               <input type="text" id="f-game-door-id" maxlength="120" placeholder="door-west-0-7" required />
             </div>
             <div class="field">
-              <label for="f-label">Label <span style="font-size:10px;color:#444">(optional, for your reference)</span>:</label>
+              <label for="f-label">Label <span class="hint">(optional, for your reference)</span>:</label>
               <input type="text" id="f-label" maxlength="80" placeholder="North Exit" />
             </div>
             <div class="field">
               <label for="f-dest">Destination URL:</label>
               <input type="url" id="f-dest" placeholder="https://example.com/level-1" />
             </div>
-            <div id="add-result"></div>
+            <div id="add-result" class="result-msg" role="status" style="white-space:pre-wrap"></div>
             <div class="btn-row">
               <button type="submit" class="win-btn" id="add-btn">Add Door</button>
             </div>
           </form>
         </div>
 
-        <div style="margin-top:12px;border-top:2px solid #808080;border-bottom:1px solid #fff;padding-top:10px">
-          <div style="font-family:'Press Start 2P',monospace;font-size:7px;color:#000080;margin-bottom:8px">BULK IMPORT (JSON)</div>
-          <p style="font-size:12px;line-height:1.6;margin-bottom:6px">
-            Paste a JSON array of door objects. Each object maps to a door entry:
-          </p>
-          <div class="code-hint" style="margin-bottom:8px;white-space:pre">[
+        <details class="section">
+          <summary>BULK IMPORT (JSON)</summary>
+          <p id="import-help">Paste a JSON array of door objects. Each object maps to a door entry:</p>
+          <div class="code-hint">[
   { "game_door_id": "door-west-0-7", "label": "West Exit", "dest_url": "https://..." },
   { "game_door_id": "door-east-0-3" }
 ]</div>
           <div class="field">
-            <textarea id="f-import-json" rows="6" style="width:100%;background:#fff;border-top:2px solid #808080;border-left:2px solid #808080;border-right:2px solid #fff;border-bottom:2px solid #fff;padding:4px;font-family:monospace;font-size:12px;resize:vertical;outline:none" placeholder='[{"game_door_id":"..."}]'></textarea>
+            <textarea id="f-import-json" rows="6" aria-labelledby="import-help" placeholder='[{"game_door_id":"..."}]'></textarea>
           </div>
-          <div id="import-result"></div>
+          <div id="import-result" class="result-msg" role="status" style="white-space:pre-wrap"></div>
           <div class="btn-row">
-            <button type="button" class="win-btn" id="import-btn" onclick="importDoors()">Import</button>
+            <button type="button" class="win-btn" id="import-btn">Import</button>
           </div>
-        </div>
+        </details>
 
-        <div style="margin-top:14px;border-top:2px solid #808080;border-bottom:1px solid #fff;padding-top:10px">
-          <div style="font-family:'Press Start 2P',monospace;font-size:7px;color:#000080;margin-bottom:6px">HOW TO USE IN YOUR GAME</div>
-          <p style="font-size:12px;line-height:1.6;margin-bottom:6px">
-            When the player collides with a door, redirect them to:<br/>
-          </p>
+        <details class="section" open>
+          <summary>HOW TO USE IN YOUR GAME</summary>
+          <p>When the player collides with a door, redirect them to:</p>
           <div class="code-hint" id="usage-hint">/door?source=YOUR_ROOM_URL&amp;door=DOOR_ID</div>
-          <p style="font-size:11px;color:#444;margin-top:6px;line-height:1.6">
-            The destination game receives the <code>dest_url</code> configured for the matched entrance door.
-          </p>
-        </div>
+          <p>The destination game receives the <code>dest_url</code> configured for the matched entrance door.</p>
+        </details>
 
       </div>
     </div>
   </div>
 
-</div>
+</main>
 
 <!-- status bar -->
 <div id="statusbar">
-  <div class="cell wide" id="status-msg">Document: Done</div>
+  <div class="cell wide" id="status-msg" role="status">Document: Done</div>
   <div class="cell" id="status-token">&nbsp;</div>
 </div>
 
+<script src="/retro.js"></script>
 <script>
 (function () {
-  const KEY = "bz_token";
-
-  function generateToken() {
-    if (crypto.randomUUID) return crypto.randomUUID();
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-      const r = (Math.random() * 16) | 0;
-      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-    });
-  }
-
-  let token = localStorage.getItem(KEY);
-  if (!token) { token = generateToken(); localStorage.setItem(KEY, token); }
-  document.getElementById("token-display").textContent = token;
-  document.getElementById("status-token").textContent  = "ID: " + token.slice(0, 8) + "...";
-
+  const $ = id => document.getElementById(id);
   let selectedRoom = null;
 
-  // ---- load rooms ----
-  function loadRooms() {
-    const list  = document.getElementById("rooms-list");
-    const empty = document.getElementById("rooms-empty");
-    empty.textContent = "Loading...";
-
-    fetch("/doors?token=" + encodeURIComponent(token))
-      .then(r => r.json())
-      .then(rooms => {
-        list.innerHTML = "";
-        if (rooms.length === 0) {
-          const msg = document.createElement("div");
-          msg.id = "rooms-empty";
-          msg.textContent = "No rooms registered yet.";
-          list.appendChild(msg);
-          return;
-        }
-        rooms.forEach(room => {
-          const el = document.createElement("div");
-          el.className = "room-item";
-          el.innerHTML =
-            "<span class='room-name'>" + escHtml(room.name || "(unnamed)") + "</span>" +
-            "<span class='room-url'>" + escHtml(room.url) + "</span>";
-          el.addEventListener("click", () => selectRoom(room, el));
-          list.appendChild(el);
-        });
-        document.getElementById("status-msg").textContent = rooms.length + " room(s) loaded.";
-      })
-      .catch(() => {
-        list.innerHTML = "<div id='rooms-empty' style='color:#8b0000'>Failed to load rooms.</div>";
-      });
+  // ---- tiny DOM helpers ----
+  function make(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function button(text, onClick, extra) {
+    const b = make("button", "win-btn" + (extra ? " " + extra : ""), text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
   }
 
-  // ---- select a room ----
+  // ---- rooms ----
+  async function loadRooms() {
+    const list = $("rooms-list");
+    const note = make("div", "", "");
+    note.id = "rooms-empty";
+    try {
+      const rooms = await BZ.api("GET", "/doors?token=" + encodeURIComponent(BZ.token));
+      list.replaceChildren();
+      BZ.status(rooms.length + " room(s) loaded.");
+      if (rooms.length === 0) {
+        const link = make("a", "", "Found one?");
+        link.href = "/found-a-room.html";
+        note.append("No rooms registered yet. ", link);
+        list.append(note);
+        $("no-room-msg").textContent = "Register a room first. Then you can give it doors.";
+        return;
+      }
+      const wanted = new URLSearchParams(location.search).get("room");
+      rooms.forEach(room => {
+        const el = make("button", "room-item");
+        el.type = "button";
+        el.append(make("span", "room-name", room.name || "(unnamed)"), make("span", "room-url", room.url));
+        el.addEventListener("click", () => selectRoom(room, el));
+        list.append(el);
+        if (room.url === wanted || rooms.length === 1) selectRoom(room, el);
+      });
+    } catch (err) {
+      note.className = "req";
+      note.textContent = "Failed to load rooms. " + err.message;
+      list.replaceChildren(note);
+    }
+  }
+
   function selectRoom(room, el) {
-    document.querySelectorAll(".room-item").forEach(i => i.classList.remove("selected"));
-    el.classList.add("selected");
+    document.querySelectorAll(".room-item").forEach(i => {
+      i.classList.toggle("selected", i === el);
+      i.setAttribute("aria-pressed", i === el);
+    });
     selectedRoom = room;
-
-    document.getElementById("no-room-msg").style.display    = "none";
-    document.getElementById("doors-content").style.display  = "block";
-    document.getElementById("selected-room-url").textContent = room.url;
-    document.getElementById("doors-panel-title").textContent = "DOORS \u2014 " + (room.name || room.url);
-    document.getElementById("usage-hint").textContent =
-      "/door?source=" + encodeURIComponent(room.url) + "&door=DOOR_ID";
-
-    loadDoors(room.url);
+    $("no-room-msg").hidden   = true;
+    $("doors-content").hidden = false;
+    $("selected-room-url").textContent = room.url;
+    $("doors-panel-title").textContent = "DOORS \u2014 " + (room.name || room.url);
+    $("usage-hint").textContent = "/door?source=" + encodeURIComponent(room.url) + "&door=DOOR_ID";
+    $("add-result").className = $("import-result").className = "result-msg";
+    loadDoors();
   }
 
-  // ---- load doors for a room ----
-  function loadDoors(roomUrl) {
-    const list  = document.getElementById("door-list");
-    const empty = document.getElementById("door-list-empty");
-    list.innerHTML = "";
-    empty.style.display = "none";
-    document.getElementById("status-msg").textContent = "Loading doors...";
+  // ---- doors ----
+  async function loadDoors() {
+    const room = selectedRoom;
+    $("door-list").replaceChildren();
+    $("door-list-empty").hidden = true;
+    BZ.status("Loading doors...");
+    try {
+      const doors = await BZ.api("GET", "/rooms/doors?room_url=" + encodeURIComponent(room.url));
+      if (room !== selectedRoom) return; // another room was picked meanwhile
+      doors.forEach(door => $("door-list").append(doorRow(door)));
+      countDoors();
+    } catch (err) {
+      if (room === selectedRoom) BZ.status("Error loading doors. " + err.message);
+    }
+  }
 
-    fetch("/rooms/doors?room_url=" + encodeURIComponent(roomUrl))
-      .then(r => r.json())
-      .then(doors => {
-        if (doors.length === 0) {
-          empty.style.display = "block";
-        } else {
-          doors.forEach(door => renderDoorRow(door, list));
+  function countDoors() {
+    const n = $("door-list").children.length;
+    $("door-list-empty").hidden = n > 0;
+    BZ.status(n + " door(s).");
+  }
+
+  function doorRow(door) {
+    const row     = make("div", "door-row");
+    const info    = make("div", "door-info");
+    const actions = make("div", "door-actions");
+    row.append(info, actions);
+
+    function heading() {
+      const id = make("div", "door-id", "DOOR #" + door.id + " \u2014 ");
+      id.append(make("code", "", door.game_door_id));
+      return id;
+    }
+
+    function view() {
+      info.replaceChildren(
+        heading(),
+        make("div", "door-label", door.label || "(unlabeled)"),
+        door.dest_url ? make("div", "door-dest", door.dest_url)
+                      : make("div", "door-dest none", "(no destination set)"));
+      actions.replaceChildren(
+        button("Edit", edit),
+        button("Copy URL", () => BZ.copy(
+          location.origin + "/door?source=" + encodeURIComponent(selectedRoom.url) +
+          "&door=" + encodeURIComponent(door.game_door_id), "Door URL")),
+        button("Delete", askDelete, "danger"));
+    }
+
+    function edit() {
+      const form   = make("form");
+      const result = make("div", "result-msg");
+      form.id = "edit-" + door.id;
+      function field(text, name, type, value) {
+        const wrap  = make("div", "field");
+        const label = make("label", "", text);
+        const input = make("input");
+        input.type  = type;
+        input.name  = name;
+        input.id    = label.htmlFor = "edit-" + name + "-" + door.id;
+        input.value = value || "";
+        wrap.append(label, input);
+        form.append(wrap);
+        return input;
+      }
+      const gameId = field("Game Door ID:", "gameid", "text", door.game_door_id);
+      const label  = field("Label:", "label", "text", door.label);
+      const dest   = field("Destination URL:", "dest", "url", door.dest_url);
+      gameId.required = true;
+      gameId.maxLength = 120;
+      label.maxLength = 80;
+      result.setAttribute("role", "status");
+      form.append(result);
+
+      const save = make("button", "win-btn", "Save");
+      save.type = "submit";
+      save.setAttribute("form", form.id);
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        save.disabled = true;
+        BZ.status("Saving...");
+        try {
+          Object.assign(door, await BZ.api("PUT", "/rooms/doors/" + door.id, {
+            token:        BZ.token,
+            game_door_id: gameId.value.trim(),
+            label:        label.value.trim() || null,
+            dest_url:     dest.value.trim() || null,
+          }));
+          view();
+          actions.firstChild.focus();
+          BZ.status("Door saved.");
+        } catch (err) {
+          BZ.show(result, "err", "Error: " + err.message);
+          BZ.status("Error saving door.");
+          save.disabled = false;
         }
-        document.getElementById("status-msg").textContent = doors.length + " door(s).";
-      })
-      .catch(() => {
-        document.getElementById("status-msg").textContent = "Error loading doors.";
       });
-  }
+      form.addEventListener("keydown", e => { if (e.key === "Escape") cancel(); });
+      info.replaceChildren(heading(), form);
+      actions.replaceChildren(save, button("Cancel", cancel));
+      gameId.focus();
+    }
 
-  // ---- render a door row ----
-  function renderDoorRow(door, container) {
-    const row = document.createElement("div");
-    row.className = "door-row";
-    row.id = "door-row-" + door.id;
+    function askDelete() {
+      const result = make("div", "result-msg err",
+        "Delete this door? Everyone who used it will forget where it went. This cannot be undone.");
+      result.setAttribute("role", "status");
+      const yes = button("Delete", async () => {
+        yes.disabled = true;
+        BZ.status("Deleting door...");
+        try {
+          await BZ.api("DELETE", "/rooms/doors/" + door.id + "?token=" + encodeURIComponent(BZ.token));
+          row.remove();
+          countDoors();
+          BZ.status("Door deleted.");
+        } catch (err) {
+          BZ.show(result, "err", "Error: " + err.message);
+          BZ.status("Error deleting door.");
+          yes.disabled = false;
+        }
+      }, "danger");
+      const no = button("Cancel", cancel);
+      info.append(result);
+      actions.replaceChildren(no, yes);
+      no.focus();
+    }
 
-    const destHtml = door.dest_url
-      ? "<span class='door-dest'>" + escHtml(door.dest_url) + "</span>"
-      : "<span class='door-dest none'>(no destination set)</span>";
+    function cancel() {
+      view();
+      actions.firstChild.focus();
+    }
 
-    row.innerHTML =
-      "<div class='door-info'>" +
-        "<div class='door-id'>DOOR #" + door.id + " &mdash; <span style='font-family:monospace;font-size:9px'>" + escHtml(door.game_door_id || "") + "</span></div>" +
-        "<div class='door-label'>" + escHtml(door.label || "(unlabeled)") + "</div>" +
-        destHtml +
-      "</div>" +
-      "<div class='door-actions'>" +
-        "<button class='win-btn' onclick='editDoor(" + door.id + ")'>Edit</button>" +
-        "<button class='win-btn' onclick='copyDoorUrl(" + JSON.stringify(door.game_door_id || "") + ")'>Copy URL</button>" +
-        "<button class='win-btn danger' onclick='deleteDoor(" + door.id + ")'>Delete</button>" +
-      "</div>";
-
-    container.appendChild(row);
+    view();
+    return row;
   }
 
   // ---- add door ----
-  window.addDoor = function (e) {
+  $("add-door-form").addEventListener("submit", async e => {
     e.preventDefault();
-    if (!selectedRoom) return;
-    const btn        = document.getElementById("add-btn");
-    const result     = document.getElementById("add-result");
-    const gameDoorId = document.getElementById("f-game-door-id").value.trim();
-    const label      = document.getElementById("f-label").value.trim() || null;
-    const destUrl    = document.getElementById("f-dest").value.trim() || null;
-
-    if (!gameDoorId) {
-      result.className = "result-msg err";
-      result.textContent = "Game Door ID is required.";
-      result.style.display = "block";
-      return;
-    }
-
+    const room   = selectedRoom;
+    const btn    = $("add-btn");
+    const result = $("add-result");
     btn.disabled = true;
-    result.style.display = "none";
-    document.getElementById("status-msg").textContent = "Adding door...";
-
-    fetch("/rooms/doors", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, room_url: selectedRoom.url, game_door_id: gameDoorId, label, dest_url: destUrl }),
-    })
-      .then(async r => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.detail || "Failed.");
-        return data;
-      })
-      .then(door => {
-        document.getElementById("add-door-form").reset();
-        const list  = document.getElementById("door-list");
-        const empty = document.getElementById("door-list-empty");
-        empty.style.display = "none";
-        renderDoorRow(door, list);
-
-        result.className = "result-msg ok";
-        result.textContent = "Door #" + door.id + " (" + door.game_door_id + ") added.";
-        result.style.display = "block";
-        document.getElementById("status-msg").textContent = "Door added.";
-      })
-      .catch(err => {
-        result.className = "result-msg err";
-        result.textContent = "Error: " + err.message;
-        result.style.display = "block";
-        document.getElementById("status-msg").textContent = "Error adding door.";
-      })
-      .finally(() => { btn.disabled = false; });
-  };
-
-  // ---- edit door (inline) ----
-  window.editDoor = function (doorId) {
-    const row = document.getElementById("door-row-" + doorId);
-    if (!row) return;
-
-    const info = row.querySelector(".door-info");
-    // parse current values from the rendered row
-    const idSpan        = row.querySelector(".door-id span");
-    const currentGameId = idSpan ? idSpan.textContent : "";
-    const currentLabel  = row.querySelector(".door-label").textContent;
-    const currentDestEl = row.querySelector(".door-dest:not(.none)");
-    const currentDest   = currentDestEl ? currentDestEl.textContent : "";
-
-    info.innerHTML =
-      "<div class='door-id'>DOOR #" + doorId + "</div>" +
-      "<div class='field' style='margin-bottom:4px'>" +
-        "<label style='font-size:11px'>Game Door ID:</label>" +
-        "<input type='text' id='edit-gameid-" + doorId + "' value='" + escAttr(currentGameId) + "' style='width:100%' />" +
-      "</div>" +
-      "<div class='field' style='margin-bottom:4px'>" +
-        "<label style='font-size:11px'>Label:</label>" +
-        "<input type='text' id='edit-label-" + doorId + "' value='" + escAttr(currentLabel === "(unlabeled)" ? "" : currentLabel) + "' style='width:100%' />" +
-      "</div>" +
-      "<div class='field'>" +
-        "<label style='font-size:11px'>Destination URL:</label>" +
-        "<input type='url' id='edit-dest-" + doorId + "' value='" + escAttr(currentDest) + "' style='width:100%' />" +
-      "</div>";
-
-    const actions = row.querySelector(".door-actions");
-    actions.innerHTML =
-      "<button class='win-btn' onclick='saveDoor(" + doorId + ")'>Save</button>" +
-      "<button class='win-btn' onclick='cancelEdit(" + doorId + ")'>Cancel</button>";
-  };
-
-  window.saveDoor = function (doorId) {
-    const gameDoorId = document.getElementById("edit-gameid-" + doorId).value.trim() || null;
-    const label      = document.getElementById("edit-label-" + doorId).value.trim() || null;
-    const destUrl    = document.getElementById("edit-dest-" + doorId).value.trim() || null;
-
-    document.getElementById("status-msg").textContent = "Saving...";
-
-    fetch("/rooms/doors/" + doorId, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, game_door_id: gameDoorId, label, dest_url: destUrl }),
-    })
-      .then(async r => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.detail || "Failed.");
-        return data;
-      })
-      .then(() => {
-        loadDoors(selectedRoom.url);
-        document.getElementById("status-msg").textContent = "Door saved.";
-      })
-      .catch(err => {
-        alert("Error: " + err.message);
-        document.getElementById("status-msg").textContent = "Error saving door.";
+    result.className = "result-msg";
+    BZ.status("Adding door...");
+    try {
+      const door = await BZ.api("POST", "/rooms/doors", {
+        token:        BZ.token,
+        room_url:     room.url,
+        game_door_id: $("f-game-door-id").value.trim(),
+        label:        $("f-label").value.trim() || null,
+        dest_url:     $("f-dest").value.trim() || null,
       });
-  };
-
-  window.cancelEdit = function (doorId) {
-    loadDoors(selectedRoom.url);
-  };
-
-  // ---- copy door URL ----
-  window.copyDoorUrl = function (gameDoorId) {
-    const url = location.origin + "/door?source=" + encodeURIComponent(selectedRoom.url) + "&door=" + encodeURIComponent(gameDoorId);
-    navigator.clipboard.writeText(url).then(function () {
-      document.getElementById("status-msg").textContent = "Copied: " + url;
-    });
-  };
-
-  // ---- delete door ----
-  window.deleteDoor = function (doorId) {
-    if (!confirm("Delete door #" + doorId + "? This cannot be undone.")) return;
-    document.getElementById("status-msg").textContent = "Deleting door...";
-
-    fetch("/rooms/doors/" + doorId + "?token=" + encodeURIComponent(token), {
-      method: "DELETE",
-    })
-      .then(async r => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.detail || "Failed.");
-        return data;
-      })
-      .then(() => {
-        const row = document.getElementById("door-row-" + doorId);
-        if (row) row.remove();
-        const list = document.getElementById("door-list");
-        if (!list.querySelector(".door-row")) {
-          document.getElementById("door-list-empty").style.display = "block";
-        }
-        document.getElementById("status-msg").textContent = "Door deleted.";
-      })
-      .catch(err => {
-        alert("Error: " + err.message);
-        document.getElementById("status-msg").textContent = "Error deleting door.";
-      });
-  };
+      e.target.reset();
+      if (room === selectedRoom) {
+        $("door-list").append(doorRow(door));
+        countDoors();
+      }
+      BZ.show(result, "ok", "Door #" + door.id + " (" + door.game_door_id + ") added.");
+      BZ.status("Door added.");
+      $("f-game-door-id").focus();
+    } catch (err) {
+      BZ.show(result, "err", "Error: " + err.message);
+      BZ.status("Error adding door.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   // ---- bulk import ----
-  window.importDoors = async function () {
-    if (!selectedRoom) return;
-    const btn    = document.getElementById("import-btn");
-    const result = document.getElementById("import-result");
-    const raw    = document.getElementById("f-import-json").value.trim();
-
-    result.style.display = "none";
+  $("import-btn").addEventListener("click", async () => {
+    const room   = selectedRoom;
+    const btn    = $("import-btn");
+    const input  = $("f-import-json");
+    const result = $("import-result");
+    result.className = "result-msg";
 
     let doors;
     try {
-      doors = JSON.parse(raw);
+      doors = JSON.parse(input.value);
       if (!Array.isArray(doors)) throw new Error("Expected a JSON array.");
+      if (doors.length === 0) throw new Error("Array is empty.");
     } catch (err) {
-      result.className = "result-msg err";
-      result.textContent = "JSON parse error: " + err.message;
-      result.style.display = "block";
-      return;
-    }
-
-    if (doors.length === 0) {
-      result.className = "result-msg err";
-      result.textContent = "Array is empty.";
-      result.style.display = "block";
+      BZ.show(result, "err", "JSON error: " + err.message);
       return;
     }
 
     btn.disabled = true;
-    document.getElementById("status-msg").textContent = "Importing " + doors.length + " door(s)...";
-
-    let ok = 0, skipped = 0, errors = [];
-
-    for (const d of doors) {
-      if (!d.game_door_id) {
-        errors.push("Skipped entry missing game_door_id: " + JSON.stringify(d));
-        skipped++;
+    let ok = 0;
+    const errors = [];
+    for (const [i, d] of doors.entries()) {
+      BZ.status("Importing door " + (i + 1) + " of " + doors.length + "...");
+      if (!d || !d.game_door_id) {
+        errors.push("Entry " + (i + 1) + " has no game_door_id.");
         continue;
       }
       try {
-        const r = await fetch("/rooms/doors", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            token,
-            room_url:     selectedRoom.url,
-            game_door_id: String(d.game_door_id),
-            label:        d.label    ? String(d.label)    : null,
-            dest_url:     d.dest_url ? String(d.dest_url) : null,
-          }),
+        await BZ.api("POST", "/rooms/doors", {
+          token:        BZ.token,
+          room_url:     room.url,
+          game_door_id: String(d.game_door_id),
+          label:        d.label    ? String(d.label)    : null,
+          dest_url:     d.dest_url ? String(d.dest_url) : null,
         });
-        const data = await r.json();
-        if (!r.ok) {
-          errors.push(d.game_door_id + ": " + (data.detail || "failed"));
-          skipped++;
-        } else {
-          ok++;
-        }
-      } catch (e) {
-        errors.push(d.game_door_id + ": network error");
-        skipped++;
+        ok++;
+      } catch (err) {
+        errors.push(d.game_door_id + ": " + err.message);
       }
     }
-
     btn.disabled = false;
-    loadDoors(selectedRoom.url);
-    document.getElementById("f-import-json").value = "";
+    if (!errors.length) input.value = ""; // otherwise leave it there to be fixed
+    if (room === selectedRoom) await loadDoors();
 
-    let msg = ok + " door(s) imported.";
-    if (skipped) msg += " " + skipped + " skipped.";
-    if (errors.length) msg += "\n" + errors.join("\n");
-
-    result.className = errors.length ? "result-msg err" : "result-msg ok";
-    result.style.whiteSpace = "pre-wrap";
-    result.textContent = msg;
-    result.style.display = "block";
-    document.getElementById("status-msg").textContent = msg.split("\n")[0];
-  };
-
-  // ---- helpers ----
-  function escHtml(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-  function escAttr(s) {
-    return String(s).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-  }
-
-  // ---- dropdown menus ----
-  (function () {
-    const items = Array.from(document.querySelectorAll(".menu-item"));
-    function closeAll() { items.forEach(i => i.classList.remove("open")); }
-    items.forEach(item => {
-      const label = item.querySelector(".menu-label");
-      label.addEventListener("mousedown", e => {
-        e.preventDefault();
-        const wasOpen = item.classList.contains("open");
-        closeAll();
-        if (!wasOpen) item.classList.add("open");
-      });
-      label.addEventListener("mouseenter", () => {
-        if (items.some(i => i.classList.contains("open"))) {
-          closeAll();
-          item.classList.add("open");
-        }
-      });
-      item.querySelectorAll(".entry.disabled").forEach(entry => {
-        entry.addEventListener("mousedown", e => e.preventDefault());
-        entry.addEventListener("click",     e => e.stopPropagation());
-      });
-      item.querySelectorAll(".entry:not(.disabled)").forEach(entry => {
-        entry.addEventListener("click", () => closeAll());
-      });
-    });
-    document.addEventListener("mousedown", e => {
-      if (!e.target.closest(".menu-item")) closeAll();
-    });
-  })();
+    const summary = ok + " door(s) imported." + (errors.length ? " " + errors.length + " skipped." : "");
+    BZ.show(result, errors.length ? "err" : "ok", [summary, ...errors].join("\n"));
+    BZ.status(summary);
+  });
 
   loadRooms();
 })();
