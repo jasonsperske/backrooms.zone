@@ -46,7 +46,6 @@ uv run pytest
 | Variable | Default | Description |
 |---|---|---|
 | `DB_PATH` | `backrooms.db` | Path to the SQLite database |
-| `REGISTER_KEY` | *(unset)* | API key for the admin endpoints, which stay locked until it is set |
 
 ---
 
@@ -81,8 +80,7 @@ Doors already opened keep their destination. To start over, reset the level seed
 | `/settings` | PUT | Set a player's depth (1–4) |
 | `/settings/reset` | POST | Forget every door a player has opened |
 | `/rooms` | POST | Register a new room (public, token-authenticated) |
-| `/register` | POST | Register a URL (admin only, requires `X-API-Key`) |
-| `/register` | DELETE | Deactivate a URL (owner token or admin key) |
+| `/register` | DELETE | Deactivate a room (owner token) |
 | `/doors` | GET | List active rooms owned by a token |
 | `/api/docs` | GET | Auto-generated API docs (FastAPI/Swagger) |
 
@@ -106,13 +104,60 @@ curl -X POST https://backrooms.zone/rooms \
 
 Valid `classification` values: `exploration`, `puzzle`, `horror`, `ambient`, `liminal`, `other`
 
-URLs must be `http://` or `https://`. Solid and Flickering URLs are reserved: registering one also needs the `X-API-Key` header. A removed room can only be restored by its owner, or with the admin key.
+URLs must be `http://` or `https://`. Solid and Flickering URLs are reserved, so they can't be registered this way. A removed room can only be restored by its owner. An administrator can do both.
+
+---
+
+## Administration
+
+There are no admin endpoints and no admin key. Anyone who can reach the database over SSH is an administrator. On the server, from the project directory and as the user the service runs as:
+
+```bash
+python3 admin.py register https://your-game.example.com/ --name "The Yellow Room"
+python3 admin.py remove https://your-game.example.com/
+python3 admin.py feature https://your-game.example.com/
+python3 admin.py unfeature https://your-game.example.com/
+```
+
+These change the database at `DB_PATH`, or `backrooms.db` if that isn't set; use `--db` before the command to pick another. To give a room an owner, add `--owner-of` with the URL of a room they already own.
+
+To reach production from your machine, put its SSH alias (a `Host` from `~/.ssh/config`) in `.production-host`, which git ignores:
+
+```bash
+echo your-alias > .production-host
+ssh "$(cat .production-host)"
+```
+
+Doors have their own script, which only shows what it would do until you add `--apply`:
+
+```bash
+python3 eratta/patch_doors.py --db backrooms.db
+```
 
 ---
 
 ## Deployment
 
-The project includes a `render.yaml` for deployment on [Render](https://render.com). Set `DB_PATH` and `REGISTER_KEY` as environment variables in your service config.
+It runs on a Linux server as a systemd service, behind nginx. Clone the project, run `uv sync --frozen --no-dev`, and describe the service in `/etc/systemd/system/backrooms.service`:
+
+```ini
+[Unit]
+Description=Backrooms Zone
+After=network.target
+
+[Service]
+User=backrooms
+WorkingDirectory=/path/to/backrooms.zone
+ExecStart=/path/to/backrooms.zone/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+The `backrooms` user must own the project directory, because the database and its backups are written there. nginx should pass requests to `http://127.0.0.1:8000`.
+
+To deploy a new version, pull it, run `uv sync --frozen --no-dev` again, and restart the service with `systemctl restart backrooms`.
 
 ---
 
@@ -121,8 +166,9 @@ The project includes a `render.yaml` for deployment on [Render](https://render.c
 ```
 backrooms.zone/
 ├── main.py          # FastAPI app — all routes and DB logic
+├── admin.py         # Room administration, run on the server
+├── eratta/          # Keeps the levels' doors in sync
 ├── pyproject.toml   # Dependencies
-├── render.yaml      # Render deployment config
 ├── backrooms.db     # SQLite database (created on first run)
 └── static/
     ├── retro.css         # The shared window: menus, buttons, dialogs
