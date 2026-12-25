@@ -50,12 +50,30 @@ Each participating game gets a **URL** registered in the registry. When a player
 
 Players get a **token** stored in `localStorage` — unique to their machine, persistent across sessions. Their entire path through the backrooms is recorded.
 
+### Reality depth
+
+Not every room is equally real. In **Edit > Preferences** a player picks how far down their doors may lead. Each depth includes the ones above it:
+
+| Depth | Name | What's there |
+|---|---|---|
+| 1 | Solid (default) | The core Backrooms: levels on the VR-capable engine |
+| 2 | Flickering | Retro rooms |
+| 3 | Unmapped | Any room we don't recognize, including new submissions |
+| 4 | Dissolved | Text |
+
+A room's depth comes from its URL: see `ROOM_DEPTHS` in `main.py`. If no room exists within a player's depth, doors open to the next depth that has one.
+
+Doors already opened keep their destination. To start over, reset the level seed on the same page. It forgets the player's path but keeps their token, since that token also owns their registered rooms.
+
 ### API overview
 
 | Endpoint | Method | Description |
 |---|---|---|
 | `/door` | GET | Browser entry point — redirects to the door resolution page |
 | `/door/resolve` | POST | Resolve a door transition for a player token |
+| `/settings` | GET | Read a player's settings |
+| `/settings` | PUT | Set a player's depth (1–4) |
+| `/settings/reset` | POST | Forget every door a player has opened |
 | `/rooms` | POST | Register a new room (public, token-authenticated) |
 | `/register` | POST | Register a URL (admin only, requires `X-API-Key`) |
 | `/register` | DELETE | Deactivate a URL (owner token or admin key) |
@@ -101,6 +119,7 @@ backrooms.zone/
 └── static/
     ├── index.html        # The registry homepage (circa 1996)
     ├── go.html           # Door transition page
+    ├── settings.html     # Reality depth and level seed
     └── found-a-room.html # Room submission form
 ```
 

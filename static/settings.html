@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backrooms Zone -- Preferences</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #c0c0c0;
+      color: #000000;
+      font-family: "Arial", "Helvetica", sans-serif;
+      font-size: 13px;
+    }
+
+    /* ---- title bar ---- */
+    #titlebar {
+      background: #000080;
+      color: #ffffff;
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    #titlebar .btns { display: flex; gap: 3px; }
+    #titlebar .btn {
+      width: 16px; height: 14px;
+      background: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #808080;
+      border-bottom: 2px solid #808080;
+      font-size: 8px; color: #000;
+      display: flex; align-items: center; justify-content: center;
+      cursor: default; font-family: "Arial", sans-serif; font-weight: bold;
+    }
+
+    /* ---- menu bar ---- */
+    #menubar {
+      background: #c0c0c0;
+      border-bottom: 1px solid #808080;
+      padding: 2px 4px;
+      font-size: 12px;
+      display: flex;
+      position: relative;
+      z-index: 100;
+    }
+    .menu-item { position: relative; }
+    .menu-item > .menu-label {
+      display: block; padding: 2px 8px;
+      cursor: default; white-space: nowrap; user-select: none;
+    }
+    .menu-item > .menu-label u { text-decoration: underline; }
+    .menu-item > .menu-label:hover,
+    .menu-item.open > .menu-label { background: #000080; color: #fff; }
+    .menu-dropdown {
+      display: none; position: absolute; top: 100%; left: 0;
+      min-width: 180px; background: #c0c0c0;
+      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+      box-shadow: 2px 2px 0 #000; z-index: 200; padding: 2px 0;
+    }
+    .menu-item.open > .menu-dropdown { display: block; }
+    .menu-dropdown .entry {
+      display: flex; align-items: center;
+      padding: 3px 20px 3px 24px;
+      cursor: default; white-space: nowrap; font-size: 12px;
+      color: #000; user-select: none;
+    }
+    .menu-dropdown .entry:hover { background: #000080; color: #fff; }
+    .menu-dropdown .entry.disabled { color: #808080; }
+    .menu-dropdown .entry.disabled:hover { background: transparent; color: #808080; }
+    .menu-dropdown .entry .shortcut {
+      margin-left: auto; padding-left: 24px; opacity: 0.7; font-size: 11px;
+    }
+    .menu-dropdown .entry a { color: inherit; text-decoration: none; display: contents; }
+    .menu-sep { border: none; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
+
+    /* ---- address bar ---- */
+    #addressbar {
+      background: #c0c0c0; border-bottom: 2px solid #808080;
+      padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 12px;
+    }
+    #addressbar label { white-space: nowrap; }
+    #addressbar input {
+      flex: 1; background: #ffffff;
+      border-top: 2px solid #808080; border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+      padding: 1px 4px; font-size: 12px; font-family: "Arial", sans-serif; outline: none;
+    }
+
+    /* ---- marquee ---- */
+    .marquee-wrap {
+      background: #000080; color: #ffff00;
+      font-family: "VT323", monospace; font-size: 16px; padding: 3px 0; overflow: hidden;
+    }
+
+    /* ---- dialog window ---- */
+    #window {
+      margin: 14px auto; max-width: 520px;
+      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
+      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
+    }
+
+    /* dialog title bar */
+    #dialog-titlebar {
+      background: #000080; color: #fff;
+      font-family: "Press Start 2P", monospace; font-size: 9px;
+      padding: 4px 6px; display: flex; align-items: center;
+      justify-content: space-between; user-select: none;
+    }
+    #dialog-titlebar .btn {
+      width: 16px; height: 14px; background: #c0c0c0;
+      border-top: 2px solid #fff; border-left: 2px solid #fff;
+      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
+      font-size: 8px; color: #000;
+      display: flex; align-items: center; justify-content: center;
+      cursor: default; font-weight: bold;
+    }
+
+    #dialog-body {
+      background: #c0c0c0; padding: 16px;
+      border-top: 2px solid #808080; border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+    }
+
+    /* ---- buttons row ---- */
+    .btn-row {
+      display: flex; justify-content: flex-end; gap: 8px;
+      margin-top: 16px;
+    }
+    .win-btn {
+      font-family: "Arial", sans-serif; font-size: 12px;
+      background: #c0c0c0; color: #000;
+      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
+      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
+      padding: 4px 20px; min-width: 80px;
+      cursor: default; outline: none;
+    }
+    .win-btn:active {
+      border-top: 2px solid #808080; border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+      padding: 5px 19px 3px 21px;
+    }
+    .win-btn.default {
+      border: 2px solid #000;
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+    }
+    .win-btn:focus { outline: 1px dotted #000; outline-offset: -4px; }
+
+    /* ---- result panel ---- */
+    #result {
+      display: none; margin-top: 12px;
+      padding: 8px 10px; font-size: 13px;
+      border-top: 2px solid #808080; border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+      font-family: "VT323", monospace; font-size: 17px;
+    }
+    #result.ok  { color: #006400; }
+    #result.err { color: #8b0000; }
+
+    /* ---- status bar ---- */
+    #statusbar {
+      background: #c0c0c0; border-top: 2px solid #808080;
+      padding: 2px 8px; font-size: 11px; display: flex; gap: 4px;
+    }
+    #statusbar .cell {
+      border-top: 2px solid #808080; border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+      padding: 1px 8px;
+    }
+    #statusbar .cell.wide { flex: 1; }
+
+    a          { color: #0000ee; }
+    a:visited  { color: #551a8b; }
+
+    /* ---- preferences ---- */
+    [hidden] { display: none !important; }
+    .panel { border: 2px groove #ffffff; padding: 8px 12px 10px; margin-bottom: 14px; min-width: 0; }
+    .panel legend { font-family: "Press Start 2P", monospace; font-size: 8px; color: #000080; padding: 0 4px; }
+    .panel p { line-height: 1.5; margin-bottom: 8px; }
+    .panel .note { margin-top: 10px; }
+    .depth {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; margin-bottom: 4px;
+      background: #a8a8a8; border: 2px solid; border-color: #808080 #ffffff #ffffff #808080;
+    }
+    .depth.open { background: #ffffff; }
+    .depth .text { flex: 1; min-width: 0; }
+    .depth .name { display: block; font-size: 15px; font-weight: bold; margin-bottom: 2px; }
+    .depth .desc { display: block; line-height: 1.4; }
+    .depth .seal { font-family: "VT323", monospace; font-size: 16px; width: 48px; text-align: right; }
+    #depth-flickering .name { font-family: "Press Start 2P", monospace; font-size: 11px; font-weight: normal; }
+    #depth-unmapped .name { font-family: "Times New Roman", serif; font-style: italic; letter-spacing: 0.15em; }
+    #depth-dissolved .name { font-family: "Courier New", monospace; font-weight: normal; letter-spacing: 0.4em; }
+  </style>
+</head>
+<body>
+
+<!-- title bar -->
+<div id="titlebar">
+  <span>&#x1F5A5; Backrooms Zone -- Preferences -- Netscape Navigator</span>
+  <span class="btns">
+    <span class="btn">_</span>
+    <span class="btn">&#9633;</span>
+    <span class="btn">&#x2715;</span>
+  </span>
+</div>
+
+<!-- menu bar -->
+<div id="menubar">
+
+  <div class="menu-item" data-menu="file">
+    <span class="menu-label"><u>F</u>ile</span>
+    <div class="menu-dropdown">
+      <div class="entry disabled">New Window <span class="shortcut">Ctrl+N</span></div>
+      <div class="entry disabled">Open Location... <span class="shortcut">Ctrl+L</span></div>
+      <div class="entry disabled">Open File... <span class="shortcut">Ctrl+O</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Save Page As... <span class="shortcut">Ctrl+S</span></div>
+      <div class="entry disabled">Send Page...</div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Print... <span class="shortcut">Ctrl+P</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Close <span class="shortcut">Ctrl+W</span></div>
+    </div>
+  </div>
+
+  <div class="menu-item" data-menu="edit">
+    <span class="menu-label"><u>E</u>dit</span>
+    <div class="menu-dropdown">
+      <div class="entry disabled">Undo <span class="shortcut">Ctrl+Z</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Cut <span class="shortcut">Ctrl+X</span></div>
+      <div class="entry disabled">Copy <span class="shortcut">Ctrl+C</span></div>
+      <div class="entry disabled">Paste <span class="shortcut">Ctrl+V</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Select All <span class="shortcut">Ctrl+A</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Find in Page... <span class="shortcut">Ctrl+F</span></div>
+      <div class="entry disabled">Find Again <span class="shortcut">Ctrl+G</span></div>
+      <hr class="menu-sep" />
+      <div class="entry"><a href="/settings.html">Preferences...</a></div>
+    </div>
+  </div>
+
+  <div class="menu-item" data-menu="view">
+    <span class="menu-label"><u>V</u>iew</span>
+    <div class="menu-dropdown">
+      <div class="entry disabled">Reload <span class="shortcut">Ctrl+R</span></div>
+      <div class="entry disabled">Stop <span class="shortcut">Esc</span></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">&#10003;&nbsp; Toolbar</div>
+      <div class="entry disabled">&#10003;&nbsp; Status Bar</div>
+      <div class="entry disabled">&#10003;&nbsp; Location Bar</div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Page Source <span class="shortcut">Ctrl+U</span></div>
+      <div class="entry disabled">Page Info <span class="shortcut">Ctrl+I</span></div>
+    </div>
+  </div>
+
+  <div class="menu-item" data-menu="go">
+    <span class="menu-label"><u>G</u>o</span>
+    <div class="menu-dropdown">
+      <div class="entry disabled">Back <span class="shortcut">Alt+&#8592;</span></div>
+      <div class="entry disabled">Forward <span class="shortcut">Alt+&#8594;</span></div>
+      <div class="entry disabled">Home</div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Search the Web...</div>
+    </div>
+  </div>
+
+  <div class="menu-item" data-menu="rooms">
+    <span class="menu-label"><u>R</u>ooms</span>
+    <div class="menu-dropdown">
+      <div class="entry"><a href="/found-a-room.html">Found a Room...</a></div>
+      <div class="entry"><a href="/manage-doors.html">Manage Doors...</a></div>
+      <hr class="menu-sep" />
+      <div class="entry disabled">Browse All Rooms</div>
+    </div>
+  </div>
+
+  <div class="menu-item" data-menu="help">
+    <span class="menu-label"><u>H</u>elp</span>
+    <div class="menu-dropdown">
+      <div class="entry disabled">Help Contents</div>
+      <div class="entry disabled">Release Notes</div>
+      <div class="entry disabled">How to Get Support</div>
+      <hr class="menu-sep" />
+      <div class="entry"><a href="https://github.com/jasonsperske/backrooms.zone" target="_blank">About Backrooms Zone...</a></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- address bar -->
+<div id="addressbar">
+  <label>Location:</label>
+  <input type="text" value="http://backrooms.zone/settings.html" readonly />
+</div>
+
+<!-- marquee -->
+<div class="marquee-wrap">
+  <marquee behavior="scroll" direction="left" scrollamount="3">
+    &nbsp;&nbsp;&nbsp;*** THE FLOOR IS A SETTING ***&nbsp;&nbsp;&nbsp;
+    Management is not responsible for wanderers who select DISSOLVED.&nbsp;&nbsp;&nbsp;
+  </marquee>
+</div>
+
+<!-- dialog window -->
+<div id="window">
+
+  <div id="dialog-titlebar">
+    <span>Preferences</span>
+    <span class="btn">&#x2715;</span>
+  </div>
+
+  <div id="dialog-body">
+
+    <form id="depth-form">
+      <fieldset class="panel" id="depth-fields" disabled>
+        <legend>REALITY DEPTH</legend>
+        <p>How far may a door take you? Each depth also opens everything above it.</p>
+
+        <label class="depth" id="depth-solid">
+          <input type="radio" name="depth" value="1" />
+          <span class="text">
+            <span class="name">Solid</span>
+            <span class="desc">The core Backrooms. The walls hold and the lights hum. Every room can be entered in VR.</span>
+          </span>
+          <span class="seal"></span>
+        </label>
+        <label class="depth" id="depth-flickering">
+          <input type="radio" name="depth" value="2" />
+          <span class="text">
+            <span class="name">Flickering</span>
+            <span class="desc">Reality drops to 320x200. Retro rooms, recovered from old disks.</span>
+          </span>
+          <span class="seal"></span>
+        </label>
+        <label class="depth" id="depth-unmapped">
+          <input type="radio" name="depth" value="3" />
+          <span class="text">
+            <span class="name">Unmapped</span>
+            <span class="desc">Places other wanderers found. We did not build these and cannot say what is inside.</span>
+          </span>
+          <span class="seal"></span>
+        </label>
+        <label class="depth" id="depth-dissolved">
+          <input type="radio" name="depth" value="4" />
+          <span class="text">
+            <span class="name">Dissolved</span>
+            <span class="desc">No walls. No floor. Only text describing where a room used to be.</span>
+          </span>
+          <span class="seal"></span>
+        </label>
+
+        <p class="note">This applies to doors you have not opened yet. Doors you have opened still lead where they led.</p>
+        <div class="btn-row">
+          <button type="submit" class="win-btn default">Apply</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <fieldset class="panel">
+      <legend>LEVEL SEED</legend>
+      <p>Forget every door you have opened. Each one will lead somewhere new.
+         You keep your explorer token, your depth and any rooms you registered.</p>
+      <div class="btn-row" id="reset-ask">
+        <button type="button" class="win-btn" id="reset-btn">Reset Seed...</button>
+      </div>
+      <div id="reset-confirm" hidden>
+        <p><b>Your path cannot be recovered. Forget the way you came?</b></p>
+        <div class="btn-row">
+          <button type="button" class="win-btn" id="reset-no">Cancel</button>
+          <button type="button" class="win-btn" id="reset-yes">Forget</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <div id="result" role="status"></div>
+
+    <div class="btn-row">
+      <button type="button" class="win-btn" onclick="window.location.href='/'">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- status bar -->
+<div id="statusbar">
+  <div class="cell wide" id="status-msg">Document: Done</div>
+  <div class="cell" id="status-token">&nbsp;</div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "bz_token";
+
+    function generateToken() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = (Math.random() * 16) | 0;
+        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+      });
+    }
+
+    let token = localStorage.getItem(KEY);
+    if (!token) {
+      token = generateToken();
+      localStorage.setItem(KEY, token);
+    }
+    document.getElementById("status-token").textContent = "ID: " + token.slice(0, 8) + "...";
+
+    const form         = document.getElementById("depth-form");
+    const fields       = document.getElementById("depth-fields");
+    const resetAsk     = document.getElementById("reset-ask");
+    const resetConfirm = document.getElementById("reset-confirm");
+    const resetBtn     = document.getElementById("reset-btn");
+    const resetYes     = document.getElementById("reset-yes");
+    const resetNo      = document.getElementById("reset-no");
+
+    function show(kind, msg) {
+      const result = document.getElementById("result");
+      result.className = kind;
+      result.textContent = msg;
+      result.style.display = "block";
+      document.getElementById("status-msg").textContent = msg;
+    }
+
+    async function api(method, url, body) {
+      const r = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: body && JSON.stringify(body),
+      });
+      if (!r.ok) throw new Error("The registry did not answer (" + r.status + ").");
+      return r.json();
+    }
+
+    // ---- depth ----
+    function markSeals() {
+      const chosen = Number(form.elements.depth.value);
+      document.querySelectorAll(".depth").forEach(row => {
+        const open = Number(row.querySelector("input").value) <= chosen;
+        row.classList.toggle("open", open);
+        row.querySelector(".seal").textContent = open ? "OPEN" : "SEALED";
+      });
+    }
+
+    api("GET", "/settings?token=" + encodeURIComponent(token))
+      .then(data => {
+        form.elements.depth.value = String(data.depth);
+        markSeals();
+        fields.disabled = false;
+      })
+      .catch(err => show("err", "Error: " + err.message));
+
+    form.addEventListener("change", markSeals);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const depth = Number(form.elements.depth.value);
+      fields.disabled = true;
+      api("PUT", "/settings", { token, depth })
+        .then(() => show("ok", "Depth saved. New doors will follow it."))
+        .catch(err => show("err", "Error: " + err.message))
+        .finally(() => { fields.disabled = false; });
+    });
+
+    // ---- seed ----
+    function askReset(asking) {
+      resetAsk.hidden = asking;
+      resetConfirm.hidden = !asking;
+      (asking ? resetNo : resetBtn).focus();
+    }
+    resetBtn.addEventListener("click", () => askReset(true));
+    resetNo.addEventListener("click", () => askReset(false));
+    resetYes.addEventListener("click", () => {
+      resetYes.disabled = true;
+      api("POST", "/settings/reset", { token })
+        .then(() => { askReset(false); show("ok", "Seed reset. You have never been here before."); })
+        .catch(err => show("err", "Error: " + err.message))
+        .finally(() => { resetYes.disabled = false; });
+    });
+
+    // ---- dropdown menus ----
+    (function () {
+      const items = Array.from(document.querySelectorAll(".menu-item"));
+      function closeAll() { items.forEach(i => i.classList.remove("open")); }
+      items.forEach(item => {
+        const label = item.querySelector(".menu-label");
+        label.addEventListener("mousedown", e => {
+          e.preventDefault();
+          const wasOpen = item.classList.contains("open");
+          closeAll();
+          if (!wasOpen) item.classList.add("open");
+        });
+        label.addEventListener("mouseenter", () => {
+          if (items.some(i => i.classList.contains("open"))) {
+            closeAll();
+            item.classList.add("open");
+          }
+        });
+        item.querySelectorAll(".entry.disabled").forEach(entry => {
+          entry.addEventListener("mousedown", e => e.preventDefault());
+          entry.addEventListener("click",     e => e.stopPropagation());
+        });
+        item.querySelectorAll(".entry:not(.disabled)").forEach(entry => {
+          entry.addEventListener("click", () => closeAll());
+        });
+      });
+      document.addEventListener("mousedown", e => {
+        if (!e.target.closest(".menu-item")) closeAll();
+      });
+    })();
+  })();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@ from fastapi import FastAPI, Query, Header, HTTPException, Depends, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 import sqlite3
 import random
@@ -21,6 +21,26 @@ app.add_middleware(
 DB_PATH = os.environ.get("DB_PATH", "backrooms.db")
 REGISTER_KEY = os.environ.get("REGISTER_KEY", "changeme")
 
+# How far a room has drifted from the core Backrooms. A player's depth setting is
+# the deepest level their doors may open to. Names and copy live in settings.html.
+DEPTH_SOLID = 1       # the VR-capable level engine
+DEPTH_FLICKERING = 2  # retro
+DEPTH_UNMAPPED = 3    # everything we don't recognize, including player submissions
+DEPTH_DISSOLVED = 4   # text only
+
+ROOM_DEPTHS = {  # URL prefix: depth
+    "https://jasonsperske.github.io/level/": DEPTH_SOLID,
+    "https://jasonsperske.github.io/doom/": DEPTH_FLICKERING,
+    "https://docs.google.com/": DEPTH_DISSOLVED,
+}
+
+
+def room_depth(url: str) -> int:
+    for prefix, depth in ROOM_DEPTHS.items():
+        if url.startswith(prefix):
+            return depth
+    return DEPTH_UNMAPPED
+
 
 # ---------------------------------------------------------------------------
 # Database
@@ -31,6 +51,7 @@ def get_db():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.create_function("room_depth", 1, room_depth, deterministic=True)
     try:
         yield conn
         conn.commit()
@@ -89,6 +110,9 @@ def init_db():
             CREATE UNIQUE INDEX IF NOT EXISTS uq_collision_nodoor
                 ON collisions(user_token, exit_room_id) WHERE exit_door_id IS NULL;
         """)
+        # Databases created before the depth setting existed
+        if "depth" not in {r["name"] for r in conn.execute("PRAGMA table_info(users)")}:
+            conn.execute(f"ALTER TABLE users ADD COLUMN depth INTEGER NOT NULL DEFAULT {DEPTH_SOLID}")
 
 
 init_db()
@@ -105,6 +129,25 @@ def require_register_key(x_api_key: Optional[str] = Header(default=None)):
 
 def ensure_user(token: str, conn: sqlite3.Connection):
     conn.execute("INSERT OR IGNORE INTO users (token) VALUES (?)", (token,))
+
+
+def _user_depth(token: str, conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT depth FROM users WHERE token = ?", (token,)).fetchone()
+    return row["depth"] if row else DEPTH_SOLID
+
+
+def _reachable_depth(token: str, exclude_room_id: Optional[int], conn: sqlite3.Connection) -> int:
+    """
+    The user's depth setting, or the shallowest depth that has a room to go to
+    if nothing exists within it (a door must always lead somewhere).
+    """
+    shallowest = conn.execute(
+        "SELECT MIN(room_depth(url)) AS d FROM rooms WHERE is_active = 1 AND id IS NOT ?",
+        (exclude_room_id,),
+    ).fetchone()["d"]
+    if shallowest is None:
+        raise HTTPException(status_code=503, detail="No rooms available.")
+    return max(_user_depth(token, conn), shallowest)
 
 
 def _lookup_door(room_id: int, game_door_id: str, conn: sqlite3.Connection) -> Optional[int]:
@@ -132,7 +175,10 @@ def _pick_fresh_destination(
       - After max_tries with no fresh door, fall back to the already-collided
         (entrance_room, entrance_door) with the lowest times_traversed.
       - Last resort: any active room other than the source.
+
+    Only rooms within the user's depth setting are considered.
     """
+    depth = _reachable_depth(token, exclude_room_id, conn)
     used_entrance_ids = {
         r["entrance_door_id"]
         for r in conn.execute(
@@ -146,8 +192,10 @@ def _pick_fresh_destination(
     for _ in range(max_tries):
         ph = ",".join("?" * len(tried_ids))
         room = conn.execute(
-            f"SELECT id, url FROM rooms WHERE is_active = 1 AND id NOT IN ({ph}) ORDER BY RANDOM() LIMIT 1",
-            list(tried_ids),
+            f"""SELECT id, url FROM rooms
+                WHERE is_active = 1 AND room_depth(url) <= ? AND id NOT IN ({ph})
+                ORDER BY RANDOM() LIMIT 1""",
+            [depth, *tried_ids],
         ).fetchone()
         if not room:
             break
@@ -167,18 +215,20 @@ def _pick_fresh_destination(
            FROM collisions c
            JOIN rooms r ON r.id = c.entrance_room_id
            LEFT JOIN doors d ON d.id = c.entrance_door_id
-           WHERE c.user_token = ? AND c.entrance_room_id != ?
+           WHERE c.user_token = ? AND c.entrance_room_id != ? AND room_depth(r.url) <= ?
            ORDER BY c.times_traversed ASC
            LIMIT 1""",
-        (token, exclude_room_id),
+        (token, exclude_room_id, depth),
     ).fetchone()
     if row:
         return row["entrance_room_id"], row["entrance_door_id"], row["dest_url"] or row["room_url"]
 
     # Last resort: any active room other than source (enter-only, no door)
     room = conn.execute(
-        "SELECT id, url FROM rooms WHERE is_active = 1 AND id != ? ORDER BY RANDOM() LIMIT 1",
-        (exclude_room_id,),
+        """SELECT id, url FROM rooms
+           WHERE is_active = 1 AND id != ? AND room_depth(url) <= ?
+           ORDER BY RANDOM() LIMIT 1""",
+        (exclude_room_id, depth),
     ).fetchone()
     if not room:
         raise HTTPException(status_code=503, detail="No rooms available.")
@@ -207,6 +257,15 @@ class DoorResolveRequest(BaseModel):
     token: str
     source: Optional[str] = None
     game_door_id: Optional[str] = None
+
+
+class SettingsRequest(BaseModel):
+    token: str
+    depth: int = Field(ge=DEPTH_SOLID, le=DEPTH_DISSOLVED)
+
+
+class ResetPathRequest(BaseModel):
+    token: str
 
 
 class RoomDoorRequest(BaseModel):
@@ -240,6 +299,9 @@ def door_resolve(body: DoorResolveRequest):
     """
     Resolves a door transition.
 
+    New destinations stay within the player's depth setting (see /settings).
+    Doors already opened keep their destination, whatever the setting.
+
     - Token only (no source/game_door_id): picks a random room, increments its
       times_entered, and returns its URL. No collision is recorded.
     - Token + source + game_door_id: looks up the existing collision; if found,
@@ -251,10 +313,11 @@ def door_resolve(body: DoorResolveRequest):
 
         if body.source is None or body.game_door_id is None:
             room = conn.execute(
-                "SELECT id, url FROM rooms WHERE is_active = 1 ORDER BY RANDOM() LIMIT 1"
+                """SELECT id, url FROM rooms
+                   WHERE is_active = 1 AND room_depth(url) <= ?
+                   ORDER BY RANDOM() LIMIT 1""",
+                (_reachable_depth(body.token, None, conn),),
             ).fetchone()
-            if not room:
-                raise HTTPException(status_code=503, detail="No rooms available.")
             conn.execute("UPDATE rooms SET times_entered = times_entered + 1 WHERE id = ?", (room["id"],))
             return {"destination": room["url"]}
 
@@ -519,6 +582,33 @@ def delete_room_door(door_id: int, token: str = Query(...)):
 
         conn.execute("DELETE FROM doors WHERE id = ?", (door_id,))
     return {"status": "deleted", "id": door_id}
+
+
+@app.get("/settings")
+def get_settings(token: str = Query(...)):
+    """Return a player's settings."""
+    with get_db() as conn:
+        return {"depth": _user_depth(token, conn)}
+
+
+@app.put("/settings")
+def update_settings(body: SettingsRequest):
+    """Set how far from the core Backrooms a player's new doors may lead (1-4)."""
+    with get_db() as conn:
+        ensure_user(body.token, conn)
+        conn.execute("UPDATE users SET depth = ? WHERE token = ?", (body.depth, body.token))
+    return {"depth": body.depth}
+
+
+@app.post("/settings/reset")
+def reset_path(body: ResetPathRequest):
+    """
+    Forget every door a player has opened, so each leads somewhere new.
+    The token itself is kept: it also proves ownership of registered rooms.
+    """
+    with get_db() as conn:
+        conn.execute("DELETE FROM collisions WHERE user_token = ?", (body.token,))
+    return {"status": "reset"}
 
 
 @app.get("/stats/{token}")
