@@ -13,4 +13,7 @@ dependencies = [
 serve = "uvicorn main:app --reload"
 
 [dependency-groups]
-dev = []
+dev = [
+    "httpx>=0.27",
+    "pytest>=8",
+]

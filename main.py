@@ -4,6 +4,8 @@ from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
+import hmac
+import re
 import sqlite3
 import random
 import os
@@ -19,7 +21,7 @@ app.add_middleware(
 )
 
 DB_PATH = os.environ.get("DB_PATH", "backrooms.db")
-REGISTER_KEY = os.environ.get("REGISTER_KEY", "changeme")
+REGISTER_KEY = os.environ.get("REGISTER_KEY")  # admin access is off when unset
 
 # How far a room has drifted from the core Backrooms. A player's depth setting is
 # the deepest level their doors may open to. Names and copy live in settings.html.
@@ -122,9 +124,29 @@ init_db()
 # Helpers
 # ---------------------------------------------------------------------------
 
+def is_admin(x_api_key: Optional[str]) -> bool:
+    if not REGISTER_KEY or not x_api_key:
+        return False
+    return hmac.compare_digest(x_api_key.encode(), REGISTER_KEY.encode())
+
+
 def require_register_key(x_api_key: Optional[str] = Header(default=None)):
-    if x_api_key != REGISTER_KEY:
+    if not is_admin(x_api_key):
         raise HTTPException(status_code=403, detail="Invalid or missing X-API-Key header")
+
+
+def require_web_url(url: str):
+    """
+    Players' browsers navigate to these, so javascript: and friends are refused.
+    Only checks: URLs are always stored exactly as the game sent them.
+    """
+    if not re.match(r"https?://[^/?#\\\s]", url, re.IGNORECASE):
+        raise HTTPException(status_code=422, detail="URL must start with http:// or https://")
+
+
+def door_url(room_url: str, game_door_id: str) -> str:
+    """A door's own identity. Where it leads is dest_url, which doors may share."""
+    return f"{room_url}?bz_door={game_door_id}"
 
 
 def ensure_user(token: str, conn: sqlite3.Connection):
@@ -381,8 +403,18 @@ def door_resolve(body: DoorResolveRequest):
 
 
 @app.post("/rooms", status_code=201)
-def submit_room(body: SubmitRoomRequest):
-    """Public endpoint — any player can submit a room using their token as owner."""
+def submit_room(body: SubmitRoomRequest, x_api_key: Optional[str] = Header(default=None)):
+    """
+    Public endpoint — any player can submit a room using their token as owner.
+
+    The admin key is needed for URLs shallower than DEPTH_UNMAPPED (players trust
+    those by default), and to restore a removed room owned by someone else.
+    """
+    require_web_url(body.url)
+    admin = is_admin(x_api_key)
+    if room_depth(body.url) < DEPTH_UNMAPPED and not admin:
+        raise HTTPException(status_code=403, detail="This part of the Backrooms is reserved.")
+
     ALLOWED = {"exploration", "puzzle", "horror", "ambient", "liminal", "other"}
     classification = body.classification.lower() if body.classification else "other"
     if classification not in ALLOWED:
@@ -392,12 +424,14 @@ def submit_room(body: SubmitRoomRequest):
         ensure_user(body.token, conn)
 
         existing = conn.execute(
-            "SELECT id, is_active FROM rooms WHERE url = ?", (body.url,)
+            "SELECT id, is_active, owner_token FROM rooms WHERE url = ?", (body.url,)
         ).fetchone()
 
         if existing:
             if existing["is_active"]:
                 raise HTTPException(status_code=409, detail="This URL is already registered.")
+            if existing["owner_token"] != body.token and not admin:
+                raise HTTPException(status_code=403, detail="This room was removed. Only its owner can restore it.")
             conn.execute(
                 """UPDATE rooms SET is_active = 1, name = ?, description = ?, classification = ?, owner_token = ?
                    WHERE url = ?""",
@@ -415,6 +449,7 @@ def submit_room(body: SubmitRoomRequest):
 @app.post("/register", dependencies=[Depends(require_register_key)], status_code=201)
 def register_url(body: RegisterURLRequest):
     """Admin endpoint — register a room by URL. Requires X-API-Key header."""
+    require_web_url(body.url)
     with get_db() as conn:
         existing = conn.execute(
             "SELECT id, is_active FROM rooms WHERE url = ?", (body.url,)
@@ -450,7 +485,7 @@ def deregister_url(
         if not row:
             raise HTTPException(status_code=404, detail="URL not found.")
 
-        if x_api_key != REGISTER_KEY and (not token or token != row["owner_token"]):
+        if not is_admin(x_api_key) and (not token or token != row["owner_token"]):
             raise HTTPException(status_code=403, detail="You do not own this room.")
 
         conn.execute("UPDATE rooms SET is_active = 0 WHERE url = ?", (url,))
@@ -458,11 +493,9 @@ def deregister_url(
     return {"status": "deactivated", "url": url}
 
 
-@app.post("/rooms/featured")
-def set_featured(url: str = Query(...), x_api_key: Optional[str] = Header(default=None)):
+@app.post("/rooms/featured", dependencies=[Depends(require_register_key)])
+def set_featured(url: str = Query(...)):
     """Admin endpoint — mark a room as featured."""
-    if x_api_key != REGISTER_KEY:
-        raise HTTPException(status_code=403, detail="Invalid or missing X-API-Key header")
     with get_db() as conn:
         result = conn.execute(
             "UPDATE rooms SET is_featured = 1 WHERE url = ? AND is_active = 1", (url,)
@@ -472,11 +505,9 @@ def set_featured(url: str = Query(...), x_api_key: Optional[str] = Header(defaul
     return {"status": "featured", "url": url}
 
 
-@app.delete("/rooms/featured")
-def unset_featured(url: str = Query(...), x_api_key: Optional[str] = Header(default=None)):
+@app.delete("/rooms/featured", dependencies=[Depends(require_register_key)])
+def unset_featured(url: str = Query(...)):
     """Admin endpoint — remove featured status from a room."""
-    if x_api_key != REGISTER_KEY:
-        raise HTTPException(status_code=403, detail="Invalid or missing X-API-Key header")
     with get_db() as conn:
         result = conn.execute(
             "UPDATE rooms SET is_featured = 0 WHERE url = ? AND is_active = 1", (url,)
@@ -518,6 +549,8 @@ def list_room_doors(room_url: str = Query(...)):
 @app.post("/rooms/doors", status_code=201)
 def add_room_door(body: RoomDoorRequest):
     """Add a door to a room. Caller must be the room's owner."""
+    if body.dest_url is not None:
+        require_web_url(body.dest_url)
     with get_db() as conn:
         room = conn.execute(
             "SELECT id, owner_token FROM rooms WHERE url = ? AND is_active = 1", (body.room_url,)
@@ -527,26 +560,35 @@ def add_room_door(body: RoomDoorRequest):
         if room["owner_token"] != body.token:
             raise HTTPException(status_code=403, detail="You do not own this room.")
 
-        door_url = body.dest_url or f"{body.room_url}?bz_door={body.game_door_id}"
+        url = door_url(body.room_url, body.game_door_id)
         try:
             cur = conn.execute(
                 "INSERT INTO doors (url, room_id, game_door_id, label, dest_url) VALUES (?, ?, ?, ?, ?)",
-                (door_url, room["id"], body.game_door_id, body.label, body.dest_url),
+                (url, room["id"], body.game_door_id, body.label, body.dest_url),
             )
-        except Exception:
+        except sqlite3.IntegrityError:
             raise HTTPException(status_code=409, detail="A door with that game_door_id already exists for this room.")
         door_id = cur.lastrowid
 
-    return {"id": door_id, "url": door_url, "game_door_id": body.game_door_id,
+    return {"id": door_id, "url": url, "game_door_id": body.game_door_id,
             "room_url": body.room_url, "label": body.label, "dest_url": body.dest_url}
 
 
 @app.put("/rooms/doors/{door_id}")
 def update_room_door(door_id: int, body: RoomDoorUpdateRequest):
-    """Update a door's game_door_id, label, or destination. Caller must own the room."""
+    """Update a door's game_door_id, label, or destination. Caller must own the room.
+
+    Omitted fields are left alone; a null label or dest_url clears it.
+    """
+    changes = body.model_dump(exclude_unset=True, exclude={"token"})
+    if "game_door_id" in changes and not changes["game_door_id"]:
+        raise HTTPException(status_code=422, detail="Game Door ID is required.")
+    if changes.get("dest_url") is not None:
+        require_web_url(changes["dest_url"])
+
     with get_db() as conn:
         door = conn.execute(
-            """SELECT d.game_door_id, d.label, d.dest_url, r.owner_token
+            """SELECT d.game_door_id, d.label, d.dest_url, r.owner_token, r.url AS room_url
                FROM doors d JOIN rooms r ON r.id = d.room_id
                WHERE d.id = ?""",
             (door_id,),
@@ -556,20 +598,25 @@ def update_room_door(door_id: int, body: RoomDoorUpdateRequest):
         if door["owner_token"] != body.token:
             raise HTTPException(status_code=403, detail="You do not own this room.")
 
-        new_game_door_id = body.game_door_id if body.game_door_id is not None else door["game_door_id"]
-        new_label        = body.label        if body.label        is not None else door["label"]
-        new_dest_url     = body.dest_url     if body.dest_url     is not None else door["dest_url"]
-
-        conn.execute(
-            "UPDATE doors SET game_door_id = ?, label = ?, dest_url = ? WHERE id = ?",
-            (new_game_door_id, new_label, new_dest_url, door_id),
-        )
-    return {"id": door_id, "game_door_id": new_game_door_id, "label": new_label, "dest_url": new_dest_url}
+        new = {k: changes.get(k, door[k]) for k in ("game_door_id", "label", "dest_url")}
+        try:
+            conn.execute(
+                "UPDATE doors SET url = ?, game_door_id = ?, label = ?, dest_url = ? WHERE id = ?",
+                (door_url(door["room_url"], new["game_door_id"]), *new.values(), door_id),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="A door with that game_door_id already exists for this room.")
+    return {"id": door_id, **new}
 
 
 @app.delete("/rooms/doors/{door_id}")
 def delete_room_door(door_id: int, token: str = Query(...)):
-    """Delete a door. Caller must own the room."""
+    """
+    Delete a door. Caller must own the room.
+
+    Players who used it forget that pairing; the door at the other end leads
+    somewhere new the next time they open it.
+    """
     with get_db() as conn:
         door = conn.execute(
             "SELECT r.owner_token FROM doors d JOIN rooms r ON r.id = d.room_id WHERE d.id = ?",
@@ -580,6 +627,9 @@ def delete_room_door(door_id: int, token: str = Query(...)):
         if door["owner_token"] != token:
             raise HTTPException(status_code=403, detail="You do not own this room.")
 
+        conn.execute(
+            "DELETE FROM collisions WHERE exit_door_id = ? OR entrance_door_id = ?", (door_id, door_id)
+        )
         conn.execute("DELETE FROM doors WHERE id = ?", (door_id,))
     return {"status": "deleted", "id": door_id}
 

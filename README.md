@@ -35,12 +35,18 @@ uv run uvicorn main:app --reload
 
 Open `http://localhost:8000` in your browser. Try not to use Netscape Navigator.
 
+### Run the tests
+
+```bash
+uv run pytest
+```
+
 ### Environment variables
 
 | Variable | Default | Description |
 |---|---|---|
 | `DB_PATH` | `backrooms.db` | Path to the SQLite database |
-| `REGISTER_KEY` | `changeme` | API key required for the `/register` admin endpoint |
+| `REGISTER_KEY` | *(unset)* | API key for the admin endpoints, which stay locked until it is set |
 
 ---
 
@@ -94,11 +100,13 @@ curl -X POST https://backrooms.zone/rooms \
     "url": "https://your-game.example.com/",
     "name": "The Yellow Room",
     "description": "Humid. Fluorescent. The hum never stops.",
-    "room_type": "liminal"
+    "classification": "liminal"
   }'
 ```
 
-Valid `room_type` values: `exploration`, `puzzle`, `horror`, `ambient`, `liminal`, `other`
+Valid `classification` values: `exploration`, `puzzle`, `horror`, `ambient`, `liminal`, `other`
+
+URLs must be `http://` or `https://`. Solid and Flickering URLs are reserved: registering one also needs the `X-API-Key` header. A removed room can only be restored by its owner, or with the admin key.
 
 ---
 
