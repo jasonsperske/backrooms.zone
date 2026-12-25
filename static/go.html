@@ -208,6 +208,8 @@
         return data;
       })
       .then(data => {
+        // Never navigate to javascript: or similar, whatever the registry says
+        if (!/^https?:\/\//i.test(data.destination)) throw new Error("This door is not safe to open.");
         setProgress(90, "Opening portal...                 ");
         setTimeout(() => {
           setProgress(100, "Stepping through...               ");
