@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Backrooms Zone -- Opening Door...</title>
+  <link rel="icon" href="/favicon.svg" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -25,17 +27,16 @@
     }
 
     .box-title {
-      color: #ffffff;
-      white-space: pre;
-      line-height: 1.4;
-      margin-bottom: 16px;
+      color: #ffffff; border: 1px solid #ffffff;
+      padding: 10px 8px; margin-bottom: 28px;
+      text-align: center; text-wrap: balance; line-height: 1.4;
     }
 
-    .section {
-      white-space: pre;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
+    .fields { display: grid; grid-template-columns: auto 1fr; gap: 0 1ch; line-height: 1.6; padding-left: 3ch; }
+    .fields .label { display: flex; justify-content: space-between; gap: 1ch; }
+    .fields .label::after { content: ":"; }
+    .fields .value { overflow-wrap: anywhere; }
+    .rule { border: none; border-top: 1px solid #555555; margin: 28px 0; }
 
     .label  { color: #00aaaa; }
     .value  { color: #ffffff; }
@@ -46,7 +47,6 @@
 
     #status-line {
       color: #ffff55;
-      white-space: pre;
       min-height: 1.6em;
       margin-bottom: 4px;
     }
@@ -59,13 +59,11 @@
 
     #error-box {
       display: none;
-      white-space: pre-wrap;
-      border: 1px solid #ff5555;
-      padding: 8px 12px;
-      margin-top: 8px;
-      color: #ff5555;
-      line-height: 1.6;
+      border: 1px solid #ff5555; padding: 12px 3ch;
+      color: #ff5555; line-height: 1.6; overflow-wrap: anywhere;
     }
+    #error-box p { margin-bottom: 1em; }
+    #error-box a { color: #55ffff; margin-right: 3ch; }
 
     #statusbar {
       position: fixed;
@@ -79,46 +77,53 @@
       padding: 2px 8px;
       display: flex;
       justify-content: space-between;
+      gap: 2ch;
+      white-space: nowrap;
+    }
+    #sb-msg { overflow: hidden; text-overflow: ellipsis; }
+
+    @media (max-width: 500px) {
+      body { font-size: 14px; }
+      .fields { grid-template-columns: 1fr; padding-left: 0; }
+      .fields .label { justify-content: flex-start; gap: 0; }
+      .fields .value { margin-bottom: 8px; }
     }
   </style>
 </head>
 <body>
 
-<div id="screen">
+<main id="screen">
 
-  <div class="box-title" id="title-box">&#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
-&#x2502;        BACKROOMS.ZONE  DOOR RESOLUTION SYSTEM  v1.0         &#x2502;
-&#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;</div>
+  <div class="box-title">BACKROOMS.ZONE&nbsp; DOOR RESOLUTION SYSTEM&nbsp; v1.0</div>
 
-  <div class="section">
-    <span class="label">EXPLORER TOKEN : </span><span class="value" id="token-display">loading...</span>
-    <span class="label">SOURCE ROOM    : </span><span class="value" id="source-display"><span class="dim">none</span></span>
-    <span class="label">DOOR ID        : </span><span class="value" id="door-display"><span class="dim">none</span></span>
+  <div class="fields">
+    <span class="label">EXPLORER TOKEN</span><span class="value" id="token-display">loading...</span>
+    <span class="label">SOURCE ROOM</span><span class="value" id="source-display"><span class="dim">none</span></span>
+    <span class="label">DOOR ID</span><span class="value" id="door-display"><span class="dim">none</span></span>
   </div>
 
-  <div class="section dim">&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;</div>
+  <hr class="rule" />
 
-  <div id="status-line">Initializing...</div>
-  <div id="progress-row">[<span id="progress-fill"></span><span id="progress-empty">&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;&#x2591;</span>]  <span id="progress-pct">  0%</span></div>
+  <div id="status-line" role="status">Initializing...</div>
+  <div id="progress-row" aria-hidden="true">[<span id="progress-fill"></span><span id="progress-empty"></span>]  <span id="progress-pct">  0%</span></div>
 
   <div id="error-box">
-    <span class="red">ERROR &#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;</span>
-    <span id="error-msg">An unknown error occurred.</span>
-
-    <a href="/" style="color:#55ffff">Return to registry</a>
+    <p id="error-msg">An unknown error occurred.</p>
+    <a href="">Knock again</a> <a href="/">Return to registry</a>
   </div>
 
-</div>
+</main>
 
 <div id="statusbar">
   <span id="sb-msg">Connecting to door registry...</span>
   <span id="sb-token">&nbsp;</span>
 </div>
 
+<script src="/retro.js"></script>
 <script>
 (function () {
-  const TOKEN_KEY  = "bz_token";
-  const BAR_WIDTH  = 40;
+  const token      = BZ.token;
+  const BAR_WIDTH  = window.innerWidth > 500 ? 40 : 28;
   const STEPS = [
     [10,  "Reading explorer token...         "],
     [25,  "Locating door in registry...      "],
@@ -148,23 +153,11 @@
   function showError(msg) {
     document.getElementById("error-box").style.display = "block";
     document.getElementById("error-msg").textContent   = msg;
-    statusEl.textContent = "ERROR: " + msg;
+    statusEl.textContent = "The door did not open.";
+    statusEl.style.color = "#ff5555";
     fillEl.style.color   = "#ff5555";
     sbMsg.textContent    = "ERROR: " + msg;
   }
-
-  // ---- token ----
-  function generateToken() {
-    if (crypto.randomUUID) return crypto.randomUUID();
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-      const r = (Math.random() * 16) | 0;
-      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-    });
-  }
-  let token = localStorage.getItem(TOKEN_KEY);
-  if (!token) { token = generateToken(); localStorage.setItem(TOKEN_KEY, token); }
-
-  document.getElementById("token-display").textContent = token;
 
   // ---- read params ----
   const params = new URLSearchParams(window.location.search);
@@ -197,16 +190,7 @@
       game_door_id: doorId,
     };
 
-    fetch("/door/resolve", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    })
-      .then(async r => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.detail || "Registry error.");
-        return data;
-      })
+    BZ.api("POST", "/door/resolve", body)
       .then(data => {
         // Never navigate to javascript: or similar, whatever the registry says
         if (!/^https?:\/\//i.test(data.destination)) throw new Error("This door is not safe to open.");

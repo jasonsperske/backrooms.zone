@@ -5,182 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Backrooms Zone -- Preferences</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/retro.css" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: #c0c0c0;
-      color: #000000;
-      font-family: "Arial", "Helvetica", sans-serif;
-      font-size: 13px;
-    }
-
-    /* ---- title bar ---- */
-    #titlebar {
-      background: #000080;
-      color: #ffffff;
-      font-family: "Press Start 2P", monospace;
-      font-size: 10px;
-      padding: 4px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-    #titlebar .btns { display: flex; gap: 3px; }
-    #titlebar .btn {
-      width: 16px; height: 14px;
-      background: #c0c0c0;
-      border-top: 2px solid #ffffff;
-      border-left: 2px solid #ffffff;
-      border-right: 2px solid #808080;
-      border-bottom: 2px solid #808080;
-      font-size: 8px; color: #000;
-      display: flex; align-items: center; justify-content: center;
-      cursor: default; font-family: "Arial", sans-serif; font-weight: bold;
-    }
-
-    /* ---- menu bar ---- */
-    #menubar {
-      background: #c0c0c0;
-      border-bottom: 1px solid #808080;
-      padding: 2px 4px;
-      font-size: 12px;
-      display: flex;
-      position: relative;
-      z-index: 100;
-    }
-    .menu-item { position: relative; }
-    .menu-item > .menu-label {
-      display: block; padding: 2px 8px;
-      cursor: default; white-space: nowrap; user-select: none;
-    }
-    .menu-item > .menu-label u { text-decoration: underline; }
-    .menu-item > .menu-label:hover,
-    .menu-item.open > .menu-label { background: #000080; color: #fff; }
-    .menu-dropdown {
-      display: none; position: absolute; top: 100%; left: 0;
-      min-width: 180px; background: #c0c0c0;
-      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
-      border-right: 2px solid #404040; border-bottom: 2px solid #404040;
-      box-shadow: 2px 2px 0 #000; z-index: 200; padding: 2px 0;
-    }
-    .menu-item.open > .menu-dropdown { display: block; }
-    .menu-dropdown .entry {
-      display: flex; align-items: center;
-      padding: 3px 20px 3px 24px;
-      cursor: default; white-space: nowrap; font-size: 12px;
-      color: #000; user-select: none;
-    }
-    .menu-dropdown .entry:hover { background: #000080; color: #fff; }
-    .menu-dropdown .entry.disabled { color: #808080; }
-    .menu-dropdown .entry.disabled:hover { background: transparent; color: #808080; }
-    .menu-dropdown .entry .shortcut {
-      margin-left: auto; padding-left: 24px; opacity: 0.7; font-size: 11px;
-    }
-    .menu-dropdown .entry a { color: inherit; text-decoration: none; display: contents; }
-    .menu-sep { border: none; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
-
-    /* ---- address bar ---- */
-    #addressbar {
-      background: #c0c0c0; border-bottom: 2px solid #808080;
-      padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 12px;
-    }
-    #addressbar label { white-space: nowrap; }
-    #addressbar input {
-      flex: 1; background: #ffffff;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 1px 4px; font-size: 12px; font-family: "Arial", sans-serif; outline: none;
-    }
-
-    /* ---- marquee ---- */
-    .marquee-wrap {
-      background: #000080; color: #ffff00;
-      font-family: "VT323", monospace; font-size: 16px; padding: 3px 0; overflow: hidden;
-    }
-
-    /* ---- dialog window ---- */
-    #window {
-      margin: 14px auto; max-width: 520px;
-      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
-      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
-    }
-
-    /* dialog title bar */
-    #dialog-titlebar {
-      background: #000080; color: #fff;
-      font-family: "Press Start 2P", monospace; font-size: 9px;
-      padding: 4px 6px; display: flex; align-items: center;
-      justify-content: space-between; user-select: none;
-    }
-    #dialog-titlebar .btn {
-      width: 16px; height: 14px; background: #c0c0c0;
-      border-top: 2px solid #fff; border-left: 2px solid #fff;
-      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
-      font-size: 8px; color: #000;
-      display: flex; align-items: center; justify-content: center;
-      cursor: default; font-weight: bold;
-    }
-
-    #dialog-body {
-      background: #c0c0c0; padding: 16px;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-    }
-
-    /* ---- buttons row ---- */
-    .btn-row {
-      display: flex; justify-content: flex-end; gap: 8px;
-      margin-top: 16px;
-    }
-    .win-btn {
-      font-family: "Arial", sans-serif; font-size: 12px;
-      background: #c0c0c0; color: #000;
-      border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
-      border-right: 2px solid #808080; border-bottom: 2px solid #808080;
-      padding: 4px 20px; min-width: 80px;
-      cursor: default; outline: none;
-    }
-    .win-btn:active {
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 5px 19px 3px 21px;
-    }
-    .win-btn.default {
-      border: 2px solid #000;
-      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
-    }
-    .win-btn:focus { outline: 1px dotted #000; outline-offset: -4px; }
-
-    /* ---- result panel ---- */
-    #result {
-      display: none; margin-top: 12px;
-      padding: 8px 10px; font-size: 13px;
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      font-family: "VT323", monospace; font-size: 17px;
-    }
-    #result.ok  { color: #006400; }
-    #result.err { color: #8b0000; }
-
-    /* ---- status bar ---- */
-    #statusbar {
-      background: #c0c0c0; border-top: 2px solid #808080;
-      padding: 2px 8px; font-size: 11px; display: flex; gap: 4px;
-    }
-    #statusbar .cell {
-      border-top: 2px solid #808080; border-left: 2px solid #808080;
-      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
-      padding: 1px 8px;
-    }
-    #statusbar .cell.wide { flex: 1; }
-
-    a          { color: #0000ee; }
-    a:visited  { color: #551a8b; }
-
     /* ---- preferences ---- */
-    [hidden] { display: none !important; }
     .panel { border: 2px groove #ffffff; padding: 8px 12px 10px; margin-bottom: 14px; min-width: 0; }
     .panel legend { font-family: "Press Start 2P", monospace; font-size: 8px; color: #000080; padding: 0 4px; }
     .panel p { line-height: 1.5; margin-bottom: 8px; }
@@ -198,6 +26,8 @@
     #depth-flickering .name { font-family: "Press Start 2P", monospace; font-size: 11px; font-weight: normal; }
     #depth-unmapped .name { font-family: "Times New Roman", serif; font-style: italic; letter-spacing: 0.15em; }
     #depth-dissolved .name { font-family: "Courier New", monospace; font-weight: normal; letter-spacing: 0.4em; }
+    .depth:focus-within { outline: 1px dotted #000; outline-offset: -4px; }
+    @media (max-width: 480px) { #dialog-body { padding: 12px 10px; } }
   </style>
 </head>
 <body>
@@ -205,7 +35,7 @@
 <!-- title bar -->
 <div id="titlebar">
   <span>&#x1F5A5; Backrooms Zone -- Preferences -- Netscape Navigator</span>
-  <span class="btns">
+  <span class="btns" aria-hidden="true">
     <span class="btn">_</span>
     <span class="btn">&#9633;</span>
     <span class="btn">&#x2715;</span>
@@ -213,7 +43,7 @@
 </div>
 
 <!-- menu bar -->
-<div id="menubar">
+<div id="menubar" role="menubar">
 
   <div class="menu-item" data-menu="file">
     <span class="menu-label"><u>F</u>ile</span>
@@ -225,7 +55,7 @@
       <div class="entry disabled">Save Page As... <span class="shortcut">Ctrl+S</span></div>
       <div class="entry disabled">Send Page...</div>
       <hr class="menu-sep" />
-      <div class="entry disabled">Print... <span class="shortcut">Ctrl+P</span></div>
+      <div class="entry" data-action="print">Print... <span class="shortcut">Ctrl+P</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">Close <span class="shortcut">Ctrl+W</span></div>
     </div>
@@ -240,19 +70,19 @@
       <div class="entry disabled">Copy <span class="shortcut">Ctrl+C</span></div>
       <div class="entry disabled">Paste <span class="shortcut">Ctrl+V</span></div>
       <hr class="menu-sep" />
-      <div class="entry disabled">Select All <span class="shortcut">Ctrl+A</span></div>
+      <div class="entry" data-action="selectall">Select All <span class="shortcut">Ctrl+A</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">Find in Page... <span class="shortcut">Ctrl+F</span></div>
       <div class="entry disabled">Find Again <span class="shortcut">Ctrl+G</span></div>
       <hr class="menu-sep" />
-      <div class="entry"><a href="/settings.html">Preferences...</a></div>
+      <a class="entry" href="/settings.html">Preferences...</a>
     </div>
   </div>
 
   <div class="menu-item" data-menu="view">
     <span class="menu-label"><u>V</u>iew</span>
     <div class="menu-dropdown">
-      <div class="entry disabled">Reload <span class="shortcut">Ctrl+R</span></div>
+      <div class="entry" data-action="reload">Reload <span class="shortcut">Ctrl+R</span></div>
       <div class="entry disabled">Stop <span class="shortcut">Esc</span></div>
       <hr class="menu-sep" />
       <div class="entry disabled">&#10003;&nbsp; Toolbar</div>
@@ -267,9 +97,9 @@
   <div class="menu-item" data-menu="go">
     <span class="menu-label"><u>G</u>o</span>
     <div class="menu-dropdown">
-      <div class="entry disabled">Back <span class="shortcut">Alt+&#8592;</span></div>
-      <div class="entry disabled">Forward <span class="shortcut">Alt+&#8594;</span></div>
-      <div class="entry disabled">Home</div>
+      <div class="entry" data-action="back">Back <span class="shortcut">Alt+&#8592;</span></div>
+      <div class="entry" data-action="forward">Forward <span class="shortcut">Alt+&#8594;</span></div>
+      <a class="entry" href="/">Home</a>
       <hr class="menu-sep" />
       <div class="entry disabled">Search the Web...</div>
     </div>
@@ -278,8 +108,8 @@
   <div class="menu-item" data-menu="rooms">
     <span class="menu-label"><u>R</u>ooms</span>
     <div class="menu-dropdown">
-      <div class="entry"><a href="/found-a-room.html">Found a Room...</a></div>
-      <div class="entry"><a href="/manage-doors.html">Manage Doors...</a></div>
+      <a class="entry" href="/found-a-room.html">Found a Room...</a>
+      <a class="entry" href="/manage-doors.html">Manage Doors...</a>
       <hr class="menu-sep" />
       <div class="entry disabled">Browse All Rooms</div>
     </div>
@@ -292,7 +122,7 @@
       <div class="entry disabled">Release Notes</div>
       <div class="entry disabled">How to Get Support</div>
       <hr class="menu-sep" />
-      <div class="entry"><a href="https://github.com/jasonsperske/backrooms.zone" target="_blank">About Backrooms Zone...</a></div>
+      <a class="entry" href="https://github.com/jasonsperske/backrooms.zone" target="_blank">About Backrooms Zone...</a>
     </div>
   </div>
 
@@ -300,8 +130,8 @@
 
 <!-- address bar -->
 <div id="addressbar">
-  <label>Location:</label>
-  <input type="text" value="http://backrooms.zone/settings.html" readonly />
+  <label for="location">Location:</label>
+  <input type="text" id="location" value="http://backrooms.zone/settings.html" readonly />
 </div>
 
 <!-- marquee -->
@@ -313,11 +143,11 @@
 </div>
 
 <!-- dialog window -->
-<div id="window">
+<main id="window">
 
   <div id="dialog-titlebar">
     <span>Preferences</span>
-    <span class="btn">&#x2715;</span>
+    <a class="btn" href="/" aria-label="Close">&#x2715;</a>
   </div>
 
   <div id="dialog-body">
@@ -383,39 +213,23 @@
       </div>
     </fieldset>
 
-    <div id="result" role="status"></div>
+    <div id="result" class="result-msg" role="status"></div>
 
     <div class="btn-row">
       <button type="button" class="win-btn" onclick="window.location.href='/'">Close</button>
     </div>
   </div>
-</div>
+</main>
 
 <!-- status bar -->
 <div id="statusbar">
-  <div class="cell wide" id="status-msg">Document: Done</div>
+  <div class="cell wide" id="status-msg" role="status">Document: Done</div>
   <div class="cell" id="status-token">&nbsp;</div>
 </div>
 
+<script src="/retro.js"></script>
 <script>
   (function () {
-    const KEY = "bz_token";
-
-    function generateToken() {
-      if (crypto.randomUUID) return crypto.randomUUID();
-      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-        const r = (Math.random() * 16) | 0;
-        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-      });
-    }
-
-    let token = localStorage.getItem(KEY);
-    if (!token) {
-      token = generateToken();
-      localStorage.setItem(KEY, token);
-    }
-    document.getElementById("status-token").textContent = "ID: " + token.slice(0, 8) + "...";
-
     const form         = document.getElementById("depth-form");
     const fields       = document.getElementById("depth-fields");
     const resetAsk     = document.getElementById("reset-ask");
@@ -425,21 +239,8 @@
     const resetNo      = document.getElementById("reset-no");
 
     function show(kind, msg) {
-      const result = document.getElementById("result");
-      result.className = kind;
-      result.textContent = msg;
-      result.style.display = "block";
-      document.getElementById("status-msg").textContent = msg;
-    }
-
-    async function api(method, url, body) {
-      const r = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: body && JSON.stringify(body),
-      });
-      if (!r.ok) throw new Error("The registry did not answer (" + r.status + ").");
-      return r.json();
+      BZ.show(document.getElementById("result"), kind, msg);
+      BZ.status(msg);
     }
 
     // ---- depth ----
@@ -452,7 +253,7 @@
       });
     }
 
-    api("GET", "/settings?token=" + encodeURIComponent(token))
+    BZ.api("GET", "/settings?token=" + encodeURIComponent(BZ.token))
       .then(data => {
         form.elements.depth.value = String(data.depth);
         markSeals();
@@ -465,7 +266,7 @@
       e.preventDefault();
       const depth = Number(form.elements.depth.value);
       fields.disabled = true;
-      api("PUT", "/settings", { token, depth })
+      BZ.api("PUT", "/settings", { token: BZ.token, depth })
         .then(() => show("ok", "Depth saved. New doors will follow it."))
         .catch(err => show("err", "Error: " + err.message))
         .finally(() => { fields.disabled = false; });
@@ -481,42 +282,11 @@
     resetNo.addEventListener("click", () => askReset(false));
     resetYes.addEventListener("click", () => {
       resetYes.disabled = true;
-      api("POST", "/settings/reset", { token })
+      BZ.api("POST", "/settings/reset", { token: BZ.token })
         .then(() => { askReset(false); show("ok", "Seed reset. You have never been here before."); })
         .catch(err => show("err", "Error: " + err.message))
         .finally(() => { resetYes.disabled = false; });
     });
-
-    // ---- dropdown menus ----
-    (function () {
-      const items = Array.from(document.querySelectorAll(".menu-item"));
-      function closeAll() { items.forEach(i => i.classList.remove("open")); }
-      items.forEach(item => {
-        const label = item.querySelector(".menu-label");
-        label.addEventListener("mousedown", e => {
-          e.preventDefault();
-          const wasOpen = item.classList.contains("open");
-          closeAll();
-          if (!wasOpen) item.classList.add("open");
-        });
-        label.addEventListener("mouseenter", () => {
-          if (items.some(i => i.classList.contains("open"))) {
-            closeAll();
-            item.classList.add("open");
-          }
-        });
-        item.querySelectorAll(".entry.disabled").forEach(entry => {
-          entry.addEventListener("mousedown", e => e.preventDefault());
-          entry.addEventListener("click",     e => e.stopPropagation());
-        });
-        item.querySelectorAll(".entry:not(.disabled)").forEach(entry => {
-          entry.addEventListener("click", () => closeAll());
-        });
-      });
-      document.addEventListener("mousedown", e => {
-        if (!e.target.closest(".menu-item")) closeAll();
-      });
-    })();
   })();
 </script>
 </body>
