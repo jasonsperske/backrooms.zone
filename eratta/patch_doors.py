@@ -29,6 +29,7 @@ NEW_ROOMS = {
     "/level/3/plaster/": ("Peeling Plaster", None, "horror"),
     "/level/4/pt/": ("A Hallway", None, "horror"),
     "/level/5/staufs-house/": ("Stauf's House", None, "horror"),
+    "/level/6/house/": ("More Floors Than It Should Have", None, "horror"),
 }
 # New rooms get the same owner as this one, so they show up in manage-doors.
 OWNER_FROM = "/level/0/house/"

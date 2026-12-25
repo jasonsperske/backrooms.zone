@@ -17,6 +17,8 @@ const entry = `
   export { carveChambers } from "./src/utils/chambers";
   export { applyOpenPlan } from "./src/utils/openPlan";
   export { listMazeDoors } from "./src/utils/doorUtils";
+  export { generateStack } from "./src/utils/stackGenerator";
+  export { listStackDoors } from "./src/render/stackLayout";
   export { DEFAULT_LEVEL_CONFIG } from "./src/types/LevelConfig";
 `;
 const bundle = await build({
@@ -79,10 +81,13 @@ const rooms = targets.map((target) => {
   const pathname = `/level/${target}/`;
   // listMazeDoors builds its URLs from window.location.
   globalThis.window = { location: { origin, pathname } };
-  const doors = m.listMazeDoors(
-    buildGrid(config, seed), seed, CELL_SIZE, config.wallHeight ?? 3,
-    config.doorFrequency, config.halfHeightPartitions, config.halfHeightFrequency
-  );
+  // Levels with several storeys have their own generator.
+  const doors = config.layers
+    ? m.listStackDoors(m.generateStack(seed, config, config.layers, CELL_SIZE), seed)
+    : m.listMazeDoors(
+        buildGrid(config, seed), seed, CELL_SIZE, config.wallHeight ?? 3,
+        config.doorFrequency, config.halfHeightPartitions, config.halfHeightFrequency
+      );
   return {
     url: origin + pathname,
     doors: doors.map((d) => ({
