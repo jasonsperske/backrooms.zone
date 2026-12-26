@@ -1,10 +1,9 @@
-from fastapi import FastAPI, Query, Header, HTTPException, Depends, Request
+from fastapi import FastAPI, Query, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
-import hmac
 import re
 import sqlite3
 import random
@@ -21,7 +20,6 @@ app.add_middleware(
 )
 
 DB_PATH = os.environ.get("DB_PATH", "backrooms.db")
-REGISTER_KEY = os.environ.get("REGISTER_KEY")  # admin access is off when unset
 
 # How far a room has drifted from the core Backrooms. A player's depth setting is
 # the deepest level their doors may open to. Names and copy live in settings.html.
@@ -123,17 +121,6 @@ init_db()
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-def is_admin(x_api_key: Optional[str]) -> bool:
-    if not REGISTER_KEY or not x_api_key:
-        return False
-    return hmac.compare_digest(x_api_key.encode(), REGISTER_KEY.encode())
-
-
-def require_register_key(x_api_key: Optional[str] = Header(default=None)):
-    if not is_admin(x_api_key):
-        raise HTTPException(status_code=403, detail="Invalid or missing X-API-Key header")
-
 
 def require_web_url(url: str):
     """
@@ -260,12 +247,6 @@ def _pick_fresh_destination(
 # ---------------------------------------------------------------------------
 # Request models
 # ---------------------------------------------------------------------------
-
-class RegisterURLRequest(BaseModel):
-    url: str
-    name: Optional[str] = None
-    description: Optional[str] = None
-
 
 class SubmitRoomRequest(BaseModel):
     token: str
@@ -403,16 +384,15 @@ def door_resolve(body: DoorResolveRequest):
 
 
 @app.post("/rooms", status_code=201)
-def submit_room(body: SubmitRoomRequest, x_api_key: Optional[str] = Header(default=None)):
+def submit_room(body: SubmitRoomRequest):
     """
     Public endpoint — any player can submit a room using their token as owner.
 
-    The admin key is needed for URLs shallower than DEPTH_UNMAPPED (players trust
-    those by default), and to restore a removed room owned by someone else.
+    URLs shallower than DEPTH_UNMAPPED are refused, since players trust those by
+    default. Only admin.py can add them, or restore a room owned by someone else.
     """
     require_web_url(body.url)
-    admin = is_admin(x_api_key)
-    if room_depth(body.url) < DEPTH_UNMAPPED and not admin:
+    if room_depth(body.url) < DEPTH_UNMAPPED:
         raise HTTPException(status_code=403, detail="This part of the Backrooms is reserved.")
 
     ALLOWED = {"exploration", "puzzle", "horror", "ambient", "liminal", "other"}
@@ -430,7 +410,7 @@ def submit_room(body: SubmitRoomRequest, x_api_key: Optional[str] = Header(defau
         if existing:
             if existing["is_active"]:
                 raise HTTPException(status_code=409, detail="This URL is already registered.")
-            if existing["owner_token"] != body.token and not admin:
+            if existing["owner_token"] != body.token:
                 raise HTTPException(status_code=403, detail="This room was removed. Only its owner can restore it.")
             conn.execute(
                 """UPDATE rooms SET is_active = 1, name = ?, description = ?, classification = ?, owner_token = ?
@@ -446,38 +426,9 @@ def submit_room(body: SubmitRoomRequest, x_api_key: Optional[str] = Header(defau
     return {"status": "registered", "url": body.url}
 
 
-@app.post("/register", dependencies=[Depends(require_register_key)], status_code=201)
-def register_url(body: RegisterURLRequest):
-    """Admin endpoint — register a room by URL. Requires X-API-Key header."""
-    require_web_url(body.url)
-    with get_db() as conn:
-        existing = conn.execute(
-            "SELECT id, is_active FROM rooms WHERE url = ?", (body.url,)
-        ).fetchone()
-
-        if existing:
-            if existing["is_active"]:
-                raise HTTPException(status_code=409, detail="URL already registered and active.")
-            conn.execute(
-                "UPDATE rooms SET is_active = 1, name = ?, description = ? WHERE url = ?",
-                (body.name, body.description, body.url),
-            )
-            return {"status": "reactivated", "url": body.url}
-
-        conn.execute(
-            "INSERT INTO rooms (url, name, description) VALUES (?, ?, ?)",
-            (body.url, body.name, body.description),
-        )
-    return {"status": "registered", "url": body.url}
-
-
 @app.delete("/register")
-def deregister_url(
-    url: str = Query(...),
-    token: Optional[str] = Query(default=None),
-    x_api_key: Optional[str] = Header(default=None),
-):
-    """Deactivate a room. Caller must be the owner or hold the admin API key."""
+def deregister_url(url: str = Query(...), token: str = Query(...)):
+    """Deactivate a room. Caller must be the owner."""
     with get_db() as conn:
         row = conn.execute(
             "SELECT owner_token FROM rooms WHERE url = ? AND is_active = 1", (url,)
@@ -485,36 +436,12 @@ def deregister_url(
         if not row:
             raise HTTPException(status_code=404, detail="URL not found.")
 
-        if not is_admin(x_api_key) and (not token or token != row["owner_token"]):
+        if token != row["owner_token"]:
             raise HTTPException(status_code=403, detail="You do not own this room.")
 
         conn.execute("UPDATE rooms SET is_active = 0 WHERE url = ?", (url,))
 
     return {"status": "deactivated", "url": url}
-
-
-@app.post("/rooms/featured", dependencies=[Depends(require_register_key)])
-def set_featured(url: str = Query(...)):
-    """Admin endpoint — mark a room as featured."""
-    with get_db() as conn:
-        result = conn.execute(
-            "UPDATE rooms SET is_featured = 1 WHERE url = ? AND is_active = 1", (url,)
-        )
-        if result.rowcount == 0:
-            raise HTTPException(status_code=404, detail="Room not found.")
-    return {"status": "featured", "url": url}
-
-
-@app.delete("/rooms/featured", dependencies=[Depends(require_register_key)])
-def unset_featured(url: str = Query(...)):
-    """Admin endpoint — remove featured status from a room."""
-    with get_db() as conn:
-        result = conn.execute(
-            "UPDATE rooms SET is_featured = 0 WHERE url = ? AND is_active = 1", (url,)
-        )
-        if result.rowcount == 0:
-            raise HTTPException(status_code=404, detail="Room not found.")
-    return {"status": "unfeatured", "url": url}
 
 
 @app.get("/doors")
