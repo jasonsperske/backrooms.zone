@@ -138,7 +138,7 @@ python3 eratta/patch_doors.py --db backrooms.db
 
 ## Deployment
 
-It runs on a Linux server as a systemd service, behind nginx. Clone the project, run `uv sync --frozen --no-dev`, and describe the service in `/etc/systemd/system/backrooms.service`:
+It runs on a Linux server as a systemd service, behind nginx. Clone the project, install its dependencies as [the user it runs as](#deploying-a-new-version), and describe the service in `/etc/systemd/system/backrooms.service`:
 
 ```ini
 [Unit]
@@ -157,7 +157,21 @@ WantedBy=multi-user.target
 
 The `backrooms` user must own the project directory, because the database and its backups are written there. nginx should pass requests to `http://127.0.0.1:8000`.
 
-To deploy a new version, pull it, run `uv sync --frozen --no-dev` again, and restart the service with `systemctl restart backrooms`.
+### Deploying a new version
+
+Pull and sync as `backrooms`, not as root. Then restart the service as root:
+
+```bash
+cd /path/to/backrooms.zone
+sudo -u backrooms git pull
+sudo -u backrooms env UV_PYTHON_INSTALL_DIR=/path/to/python UV_CACHE_DIR=/path/to/uv-cache \
+  uv sync --frozen --no-dev
+systemctl restart backrooms
+```
+
+If root runs `uv sync`, `.venv` can end up pointing at a Python inside `/root`. The service can't open that, and stops with `Permission denied`. To recover, delete `.venv`, give the project back to `backrooms` with `chown -hR`, and run the steps above. If systemd has given up by then, run `systemctl reset-failed backrooms` before the restart.
+
+The two `UV_` variables are for a `backrooms` user with no home directory. Point them at directories it can write to, outside the project, and use the same ones every time.
 
 ---
 
