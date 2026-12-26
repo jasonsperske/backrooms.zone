@@ -1,4 +1,5 @@
 import importlib
+import subprocess
 import sys
 from pathlib import Path
 
@@ -9,29 +10,29 @@ ROOT = Path(__file__).resolve().parent.parent
 LEVEL = "https://jasonsperske.github.io/level/"
 ROOM = "https://example.com/room/"
 OTHER = "https://example.com/other/"
-ADMIN = {"X-API-Key": "secret"}
-
-
-def load(monkeypatch, tmp_path, key):
-    """Import main against an empty database; it reads its config on import."""
-    monkeypatch.chdir(ROOT)
-    monkeypatch.syspath_prepend(str(ROOT))
-    monkeypatch.setenv("DB_PATH", str(tmp_path / "test.db"))
-    if key is None:
-        monkeypatch.delenv("REGISTER_KEY", raising=False)
-    else:
-        monkeypatch.setenv("REGISTER_KEY", key)
-    sys.modules.pop("main", None)
-    return TestClient(importlib.import_module("main").app)
 
 
 @pytest.fixture
 def client(monkeypatch, tmp_path):
-    return load(monkeypatch, tmp_path, "secret")
+    """Import main against an empty database; it reads its config on import."""
+    monkeypatch.chdir(ROOT)
+    monkeypatch.syspath_prepend(str(ROOT))
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "test.db"))
+    sys.modules.pop("main", None)
+    return TestClient(importlib.import_module("main").app)
 
 
-def add_room(client, url=ROOM, token="owner", **kw):
-    return client.post("/rooms", json={"token": token, "url": url}, **kw)
+def admin(*args):
+    """Run admin.py on the test database, which it finds through DB_PATH."""
+    return subprocess.run([sys.executable, ROOT / "admin.py", *args], capture_output=True, text=True)
+
+
+def add_room(client, url=ROOM, token="owner"):
+    return client.post("/rooms", json={"token": token, "url": url})
+
+
+def owned_rooms(client, token="owner"):
+    return {r["url"]: r for r in client.get("/doors", params={"token": token}).json()}
 
 
 def add_door(client, door="a", room=ROOM, token="owner", **fields):
@@ -53,7 +54,7 @@ BAD_URLS = ["javascript:alert(1)", "JavaScript:alert(1)", " javascript:alert(1)"
 @pytest.mark.parametrize("url", BAD_URLS)
 def test_only_web_urls_are_accepted(client, url):
     assert add_room(client, url).status_code == 422
-    assert client.post("/register", json={"url": url}, headers=ADMIN).status_code == 422
+    assert admin("register", url).returncode != 0
     add_room(client)
     assert add_door(client, dest_url=url).status_code == 422
     door = add_door(client).json()
@@ -67,41 +68,58 @@ def test_urls_are_stored_untouched(client):
 
 
 @pytest.mark.parametrize("url", [LEVEL + "fake/", "https://jasonsperske.github.io/doom/fake/"])
-def test_trusted_urls_need_the_admin_key(client, url):
+def test_trusted_urls_need_an_administrator(client, url):
     assert add_room(client, url).status_code == 403
-    assert add_room(client, url, headers=ADMIN).status_code == 201
+    add_room(client)
+    assert admin("register", url, "--name", "Real", "--owner-of", ROOM).returncode == 0
+    assert owned_rooms(client)[url]["name"] == "Real"
 
 
 def test_removed_room_cannot_be_taken_over(client):
     add_room(client)
-    client.delete("/register", params={"url": ROOM}, headers=ADMIN)
+    assert client.delete("/register", params={"url": ROOM, "token": "thief"}).status_code == 403
+    assert client.delete("/register", params={"url": ROOM}).status_code == 422
+    assert client.delete("/register", params={"url": ROOM, "token": "owner"}).status_code == 200
     assert add_room(client, token="thief").status_code == 403
     assert add_room(client, token="owner").json()["status"] == "reactivated"
 
 
-def test_ownerless_removed_room_needs_the_admin_key(client):
-    client.post("/register", json={"url": ROOM}, headers=ADMIN)
-    client.delete("/register", params={"url": ROOM}, headers=ADMIN)
+def test_ownerless_room_needs_an_administrator(client):
+    assert admin("register", ROOM).returncode == 0
+    assert client.delete("/register", params={"url": ROOM, "token": ""}).status_code == 403
+    assert admin("remove", ROOM).returncode == 0
     assert add_room(client, token="thief").status_code == 403
-    assert client.post("/register", json={"url": ROOM}, headers=ADMIN).status_code == 201
+    assert admin("register", ROOM).stdout == f"restored: {ROOM}\n"
 
 
-@pytest.mark.parametrize("configured", [None, ""])
-@pytest.mark.parametrize("sent", ["changeme", "", None])
-def test_admin_is_locked_without_a_key(monkeypatch, tmp_path, configured, sent):
-    client = load(monkeypatch, tmp_path, configured)
-    headers = {} if sent is None else {"X-API-Key": sent}
+def test_restoring_a_room_keeps_its_details(client):
+    client.post("/rooms", json={"token": "owner", "url": ROOM, "name": "Mine"})
+    assert admin("register", ROOM).returncode != 0  # still active
+    admin("remove", ROOM)
+    assert owned_rooms(client) == {}
+    assert admin("register", ROOM, "--description", "New").returncode == 0
+    assert (owned_rooms(client)[ROOM]["name"], owned_rooms(client)[ROOM]["is_featured"]) == ("Mine", 0)
+
+
+def test_featuring(client):
     add_room(client)
-    assert client.post("/register", json={"url": OTHER}, headers=headers).status_code == 403
-    assert client.delete("/register", params={"url": ROOM}, headers=headers).status_code == 403
-    assert client.post("/rooms/featured", params={"url": ROOM}, headers=headers).status_code == 403
-    assert client.delete("/rooms/featured", params={"url": ROOM}, headers=headers).status_code == 403
+    assert admin("feature", ROOM).returncode == 0
+    assert owned_rooms(client)[ROOM]["is_featured"] == 1
+    assert admin("unfeature", ROOM).returncode == 0
+    assert owned_rooms(client)[ROOM]["is_featured"] == 0
+    assert admin("feature", OTHER).returncode != 0
 
 
-def test_featuring_with_the_admin_key(client):
+def test_admin_needs_an_existing_database(tmp_path):
+    missing = tmp_path / "missing.db"
+    assert admin("--db", str(missing), "register", ROOM).returncode != 0
+    assert not missing.exists()
+
+
+def test_admin_is_not_available_over_http(client):
     add_room(client)
-    assert client.post("/rooms/featured", params={"url": ROOM}, headers=ADMIN).status_code == 200
-    assert client.delete("/rooms/featured", params={"url": ROOM}, headers=ADMIN).status_code == 200
+    assert client.post("/register", json={"url": OTHER}).status_code == 405
+    assert client.post("/rooms/featured", params={"url": ROOM}).status_code in (404, 405)
 
 
 def test_door_is_permanent_and_leads_back(client):
