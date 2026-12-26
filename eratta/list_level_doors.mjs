@@ -16,6 +16,8 @@ const entry = `
   export { makeSeededRandom } from "./src/utils/seededRandom";
   export { carveChambers } from "./src/utils/chambers";
   export { applyOpenPlan } from "./src/utils/openPlan";
+  export { openArches } from "./src/utils/arches";
+  export { carveRelief, guaranteeDoors } from "./src/utils/relief";
   export { listMazeDoors } from "./src/utils/doorUtils";
   export { generateStack } from "./src/utils/stackGenerator";
   export { listStackDoors } from "./src/render/stackLayout";
@@ -43,8 +45,12 @@ function seedFromString(s) {
   return h;
 }
 
-function buildGrid(config, seed) {
-  const grid = new m.MazeGenerator(25, 25, seed).generate();
+function buildMaze(config, seed, wallHeight) {
+  const generator = new m.MazeGenerator(...(config.size ?? [25, 25]), seed);
+  const grid = generator.generate();
+  // Before anything is opened up, or it would come out somewhere else
+  const start = generator.getStartPosition();
+  const home = { x: Math.floor(start.x / CELL_SIZE), z: Math.floor(start.z / CELL_SIZE) };
   if (config.widerRooms) {
     const random = m.makeSeededRandom(seed ^ 0xdead);
     grid.forEach((row, x) => {
@@ -60,9 +66,15 @@ function buildGrid(config, seed) {
       });
     });
   }
-  if (config.chambers) m.carveChambers(grid, seed ^ 0xca11, config.chambers);
+  const chambers = config.chambers
+    && m.carveChambers(grid, seed ^ 0xca11, config.chambers, config.tiers && home);
   if (config.openPlan) m.applyOpenPlan(grid, seed ^ 0xb00c, config.openPlan, CELL_SIZE);
-  return grid;
+  const relief = config.tiers || config.tunnels
+    ? m.carveRelief(grid, seed ^ 0x71e5, config, wallHeight, chambers, home)
+    : undefined;
+  const arches = config.arches ? m.openArches(grid, seed ^ 0xa5c4, config.arches, relief) : undefined;
+  if (relief) m.guaranteeDoors(grid, relief, seed ^ 0xd00d, arches);
+  return { grid, rules: relief?.doors };
 }
 
 const targets = fs
@@ -81,13 +93,19 @@ const rooms = targets.map((target) => {
   const pathname = `/level/${target}/`;
   // listMazeDoors builds its URLs from window.location.
   globalThis.window = { location: { origin, pathname } };
-  // Levels with several storeys have their own generator.
-  const doors = config.layers
-    ? m.listStackDoors(m.generateStack(seed, config, config.layers, CELL_SIZE), seed)
-    : m.listMazeDoors(
-        buildGrid(config, seed), seed, CELL_SIZE, config.wallHeight ?? 3,
-        config.doorFrequency, config.halfHeightPartitions, config.halfHeightFrequency
-      );
+  let doors;
+  if (config.layers) {
+    // Levels with several storeys have their own generator.
+    doors = m.listStackDoors(m.generateStack(seed, config, config.layers, CELL_SIZE), seed);
+  } else {
+    const wallHeight = config.wallHeight ?? 3;
+    const { grid, rules } = buildMaze(config, seed, wallHeight);
+    doors = m.listMazeDoors(
+      grid, seed, CELL_SIZE, wallHeight,
+      config.doorFrequency, config.halfHeightPartitions, config.halfHeightFrequency,
+      undefined, rules
+    );
+  }
   return {
     url: origin + pathname,
     doors: doors.map((d) => ({

@@ -2958,5 +2958,250 @@
     "dest_url": "https://jasonsperske.github.io/level/6/house/?hash=eyJzZWVkIjoxNzc3MzQyNzMsInBvc2l0aW9uIjp7IngiOjIuNTAwNDMwODYxMjAxNDM3LCJ5IjoxMy43LCJ6IjoyNy4yMzY2MzQxOTUxMzc4NzR9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
    }
   ]
+ },
+ {
+  "url": "https://jasonsperske.github.io/level/7/poolrooms/",
+  "doors": [
+   {
+    "game_door_id": "door-north-0-0",
+    "label": "north wall, cell (0, 0)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyLCJ5IjoxLjcsInoiOjEuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjMuMTQxNTkyNjUzNTg5NzkzLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-0-30",
+    "label": "south wall, cell (0, 30)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyLCJ5IjoxLjcsInoiOjEyMi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-1-16",
+    "label": "north wall, cell (1, 16)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2LCJ5IjoxLjcsInoiOjY1LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-2-20",
+    "label": "north wall, cell (2, 20)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6Ijo4MS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-2-22",
+    "label": "north wall, cell (2, 22)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6Ijo4OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-3-3",
+    "label": "west wall, cell (3, 3)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMy41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-4-6",
+    "label": "east wall, cell (4, 6)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxOC41LCJ5IjoxLjcsInoiOjI2fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-4-6",
+    "label": "west wall, cell (4, 6)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxNy41LCJ5IjoxLjcsInoiOjI2fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-5-29",
+    "label": "north wall, cell (5, 29)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyMiwieSI6MS43LCJ6IjoxMTcuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjMuMTQxNTkyNjUzNTg5NzkzLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-5-30",
+    "label": "south wall, cell (5, 30)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyMiwieSI6MS43LCJ6IjoxMjIuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-6-6",
+    "label": "south wall, cell (6, 6)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyNiwieSI6MS43LCJ6IjoyNi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-6-17",
+    "label": "east wall, cell (6, 17)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoyNi41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-8-30",
+    "label": "south wall, cell (8, 30)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjozNCwieSI6MS43LCJ6IjoxMjIuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-10-0",
+    "label": "north wall, cell (10, 0)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-12-0",
+    "label": "north wall, cell (12, 0)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo1MCwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-13-17",
+    "label": "north wall, cell (13, 17)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo1NCwieSI6MS43LCJ6Ijo2OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-13-18",
+    "label": "west wall, cell (13, 18)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo1My41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-14-1",
+    "label": "south wall, cell (14, 1)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo1OCwieSI6MS43LCJ6Ijo2LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-14-17",
+    "label": "north wall, cell (14, 17)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo1OCwieSI6MS43LCJ6Ijo2OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-15-2",
+    "label": "east wall, cell (15, 2)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2Mi41LCJ5IjoxLjcsInoiOjEwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-15-18",
+    "label": "north wall, cell (15, 18)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6Ijo3My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-15-20",
+    "label": "south wall, cell (15, 20)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6Ijo4Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-15-24",
+    "label": "east wall, cell (15, 24)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2Mi41LCJ5IjoxLjcsInoiOjk4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-16-18",
+    "label": "north wall, cell (16, 18)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo2NiwieSI6MS43LCJ6Ijo3My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-17-18",
+    "label": "east wall, cell (17, 18)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3MC41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-17-30",
+    "label": "south wall, cell (17, 30)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3MCwieSI6MS43LCJ6IjoxMjIuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-18-1",
+    "label": "east wall, cell (18, 1)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3NC41LCJ5IjoxLjcsInoiOjZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-18-4",
+    "label": "south wall, cell (18, 4)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6IjoxOC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-19-5",
+    "label": "north wall, cell (19, 5)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6IjoyMS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-19-18",
+    "label": "north wall, cell (19, 18)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo3My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-19-19",
+    "label": "north wall, cell (19, 19)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo3Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-20-0",
+    "label": "north wall, cell (20, 0)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-20-27",
+    "label": "south wall, cell (20, 27)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6IjoxMTAuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-25-10",
+    "label": "east wall, cell (25, 10)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDIuNSwieSI6MS43LCJ6Ijo0Mn0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-25-26",
+    "label": "east wall, cell (25, 26)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDIuNSwieSI6MS43LCJ6IjoxMDZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-26-2",
+    "label": "south wall, cell (26, 2)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDYsInkiOjEuNywieiI6MTAuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-26-4",
+    "label": "south wall, cell (26, 4)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDYsInkiOjEuNywieiI6MTguNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-26-17",
+    "label": "east wall, cell (26, 17)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDYuNSwieSI6MS43LCJ6Ijo3MH0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-26-22",
+    "label": "east wall, cell (26, 22)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDYuNSwieSI6MS43LCJ6Ijo5MH0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-26-24",
+    "label": "west wall, cell (26, 24)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMDUuNSwieSI6MS43LCJ6Ijo5OH0sInJvdGF0aW9uIjp7IngiOjAsInkiOi0xLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-28-6",
+    "label": "north wall, cell (28, 6)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMTQsInkiOjEuNywieiI6MjUuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjMuMTQxNTkyNjUzNTg5NzkzLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-28-16",
+    "label": "south wall, cell (28, 16)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMTQsInkiOjEuNywieiI6NjYuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-28-23",
+    "label": "east wall, cell (28, 23)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMTQuNSwieSI6MS43LCJ6Ijo5NH0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-28-24",
+    "label": "east wall, cell (28, 24)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMTQuNSwieSI6MS43LCJ6Ijo5OH0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-29-14",
+    "label": "south wall, cell (29, 14)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMTgsInkiOjEuNywieiI6NTguNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-30-0",
+    "label": "east wall, cell (30, 0)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMjIuNSwieSI6MS43LCJ6IjoyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-30-8",
+    "label": "west wall, cell (30, 8)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMjEuNSwieSI6MS43LCJ6IjozNH0sInJvdGF0aW9uIjp7IngiOjAsInkiOi0xLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-30-21",
+    "label": "west wall, cell (30, 21)",
+    "dest_url": "https://jasonsperske.github.io/level/7/poolrooms/?hash=eyJzZWVkIjoxNzY5OTExMzQ5LCJwb3NpdGlvbiI6eyJ4IjoxMjEuNSwieSI6MS43LCJ6Ijo4Nn0sInJvdGF0aW9uIjp7IngiOjAsInkiOi0xLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   }
+  ]
  }
 ]
