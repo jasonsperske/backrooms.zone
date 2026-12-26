@@ -31,6 +31,16 @@ NEW_ROOMS = {
     "/level/5/staufs-house/": ("Stauf's House", None, "horror"),
     "/level/6/house/": ("More Floors Than It Should Have", None, "horror"),
     "/level/7/poolrooms/": ("Somebody Left the Water Running", None, "liminal"),
+    "/level/8/level-c/": ("No Cars", None, "liminal"),
+    "/level/9/cistern/": ("No Light but Yours", None, "horror"),
+    "/level/10/ward-6/": ("A Light On Behind Every Door", None, "horror"),
+    "/level/11/archive/": ("You Can See All of It", None, "liminal"),
+    "/level/12/hotel/": ("The Numbers Are Not in Order", None, "liminal"),
+    "/level/13/atrium/": ("Everything Is Shut", None, "liminal"),
+    "/level/14/second-bell/": ("After the Bell", None, "horror"),
+    "/level/15/outside/": ("Don't Look at the Stars", None, "liminal"),
+    "/level/16/office/": ("Not Where You Left Them", None, "horror"),
+    "/level/17/page/": ("Some of the Walls Have Been Crossed Out", None, "liminal"),
 }
 # New rooms get the same owner as this one, so they show up in manage-doors.
 OWNER_FROM = "/level/0/house/"
