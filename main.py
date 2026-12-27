@@ -7,6 +7,7 @@ from typing import Optional
 import re
 import sqlite3
 import random
+import secrets
 import os
 from contextlib import contextmanager
 
@@ -113,6 +114,10 @@ def init_db():
         # Databases created before the depth setting existed
         if "depth" not in {r["name"] for r in conn.execute("PRAGMA table_info(users)")}:
             conn.execute(f"ALTER TABLE users ADD COLUMN depth INTEGER NOT NULL DEFAULT {DEPTH_SOLID}")
+        # Players without a seed are given one the next time they open a door
+        if "seed" not in {r["name"] for r in conn.execute("PRAGMA table_info(users)")}:
+            conn.execute("ALTER TABLE users ADD COLUMN seed TEXT")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_user_seed ON users(seed)")
 
 
 init_db()
@@ -138,6 +143,22 @@ def door_url(room_url: str, game_door_id: str) -> str:
 
 def ensure_user(token: str, conn: sqlite3.Connection):
     conn.execute("INSERT OR IGNORE INTO users (token) VALUES (?)", (token,))
+
+
+def _user_seed(token: str, conn: sqlite3.Connection) -> str:
+    """
+    Names the player's current set of doors, until they reset it. The levels are
+    told this, never the token, which proves ownership of registered rooms.
+    """
+    conn.execute("UPDATE users SET seed = ? WHERE token = ? AND seed IS NULL", (secrets.token_hex(8), token))
+    return conn.execute("SELECT seed FROM users WHERE token = ?", (token,)).fetchone()["seed"]
+
+
+def _resolved(token: str, destination: str, conn: sqlite3.Connection) -> dict:
+    """Only our own levels are told the seed: they mark the doors a player has used."""
+    if room_depth(destination) != DEPTH_SOLID:
+        return {"destination": destination}
+    return {"destination": destination, "seed": _user_seed(token, conn)}
 
 
 def _user_depth(token: str, conn: sqlite3.Connection) -> int:
@@ -322,7 +343,7 @@ def door_resolve(body: DoorResolveRequest):
                 (_reachable_depth(body.token, None, conn),),
             ).fetchone()
             conn.execute("UPDATE rooms SET times_entered = times_entered + 1 WHERE id = ?", (room["id"],))
-            return {"destination": room["url"]}
+            return _resolved(body.token, room["url"], conn)
 
         source: str = body.source
 
@@ -380,7 +401,7 @@ def door_resolve(body: DoorResolveRequest):
             if entrance_door_id:
                 conn.execute("UPDATE doors SET times_entered = times_entered + 1 WHERE id = ?", (entrance_door_id,))
 
-    return {"destination": destination}
+        return _resolved(body.token, destination, conn)
 
 
 @app.post("/rooms", status_code=201)
@@ -585,7 +606,15 @@ def reset_path(body: ResetPathRequest):
     """
     with get_db() as conn:
         conn.execute("DELETE FROM collisions WHERE user_token = ?", (body.token,))
+        conn.execute("UPDATE users SET seed = ? WHERE token = ?", (secrets.token_hex(8), body.token))
     return {"status": "reset"}
+
+
+@app.get("/seeds/{seed}")
+def check_seed(seed: str):
+    """Whether a seed is still some player's current one, or has been reset."""
+    with get_db() as conn:
+        return {"current": conn.execute("SELECT 1 FROM users WHERE seed = ?", (seed,)).fetchone() is not None}
 
 
 @app.get("/stats/{token}")

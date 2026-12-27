@@ -170,3 +170,39 @@ def test_doors_can_share_a_destination(client):
     assert add_door(client, "a", dest_url=OTHER).status_code == 201
     assert add_door(client, "b", dest_url=OTHER).status_code == 201
     assert add_door(client, "b").status_code == 409
+
+
+def is_current(client, seed):
+    return client.get(f"/seeds/{seed}").json()["current"]
+
+
+def test_a_seed_lasts_until_it_is_reset(client):
+    for room in "xy":
+        assert admin("register", f"{LEVEL}{room}/").returncode == 0
+        assert add_door(client, room=f"{LEVEL}{room}/").status_code in (201, 403)
+    enter = lambda token="player": client.post("/door/resolve", json={"token": token}).json()["seed"]
+    first = enter()
+    assert first and enter() == first and is_current(client, first)
+    other = enter("somebody else")
+    assert other != first
+    assert client.post("/settings/reset", json={"token": "player"}).status_code == 200
+    second = enter()
+    assert second not in (first, other)
+    assert [is_current(client, s) for s in (first, second, other, "player")] == [False, True, True, False]
+
+
+def test_only_our_own_levels_are_told_the_seed(client):
+    add_room(client)
+    assert client.post("/door/resolve", json={"token": "player"}).json() == {"destination": ROOM}
+
+
+def test_players_from_before_seeds_get_one(client, tmp_path):
+    import sqlite3
+    db = sqlite3.connect(tmp_path / "test.db")
+    db.executescript("DROP INDEX uq_user_seed; ALTER TABLE users DROP COLUMN seed; INSERT INTO users (token) VALUES ('old'), ('older');")
+    db.close()
+    sys.modules["main"].init_db()
+    sys.modules["main"].init_db()
+    assert admin("register", f"{LEVEL}x/").returncode == 0
+    seeds = {client.post("/door/resolve", json={"token": t}).json()["seed"] for t in ("old", "older")}
+    assert len(seeds) == 2 and None not in seeds
