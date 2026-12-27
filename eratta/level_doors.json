@@ -12453,5 +12453,175 @@
     "dest_url": "https://jasonsperske.github.io/level/37/same-room/?hash=eyJzZWVkIjo4NTk2MDc2NjEsInBvc2l0aW9uIjp7IngiOjEyMiwieSI6MS43LCJ6Ijo5NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
    }
   ]
+ },
+ {
+  "url": "https://jasonsperske.github.io/level/38/relativity/",
+  "doors": [
+   {
+    "game_door_id": "door-0-lower",
+    "label": "lower face, cube 0",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMi4yNjQsInkiOi0xLjE5MSwieiI6MH0sInJvdGF0aW9uIjp7IngiOjEuNDkzLCJ5IjotMS41NzEsInoiOi0zLjE0Mn19"
+   },
+   {
+    "game_door_id": "door-1-north",
+    "label": "north face, cube 1",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo2Ljc0OSwieSI6MCwieiI6LTAuODM4fSwicm90YXRpb24iOnsieCI6MCwieSI6Mi45NDQsInoiOi0xLjU3MX19"
+   },
+   {
+    "game_door_id": "door-2-west",
+    "label": "west face, cube 2",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMC45NzgsInkiOjQuODY5LCJ6IjotMS44Nn0sInJvdGF0aW9uIjp7IngiOi0wLjE1MiwieSI6LTEuNjI5LCJ6IjotMS44MTd9fQ=="
+   },
+   {
+    "game_door_id": "door-6-north",
+    "label": "north face, cube 6",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjQyNCwieSI6Ny42NTYsInoiOi0wLjY4OH0sInJvdGF0aW9uIjp7IngiOi0wLjIwNiwieSI6My4wNDgsInoiOjIuOTU2fX0="
+   },
+   {
+    "game_door_id": "door-9-south",
+    "label": "south face, cube 9",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxLjM3OSwieSI6My42MDksInoiOjcuMDEzfSwicm90YXRpb24iOnsieCI6MC4zMTYsInkiOi0wLjEyNSwieiI6MS44MDF9fQ=="
+   },
+   {
+    "game_door_id": "door-10-south",
+    "label": "south face, cube 10",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo5LjE3LCJ5Ijo0LjczNiwieiI6My4yM30sInJvdGF0aW9uIjp7IngiOi0wLjQ3MiwieSI6MC40NSwieiI6MS4yMzJ9fQ=="
+   },
+   {
+    "game_door_id": "door-14-north",
+    "label": "north face, cube 14",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo1Ljk4NiwieSI6Mi42NzcsInoiOjcuNzkzfSwicm90YXRpb24iOnsieCI6LTAuMzQxLCJ5IjoyLjIyNywieiI6LTEuMjA3fX0="
+   },
+   {
+    "game_door_id": "door-18-south",
+    "label": "south face, cube 18",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo0LjYxMiwieSI6OC4xMzQsInoiOjcuMzQ2fSwicm90YXRpb24iOnsieCI6LTAuNTUyLCJ5IjotMC43NDksInoiOjIuNjMzfX0="
+   },
+   {
+    "game_door_id": "door-19-south",
+    "label": "south face, cube 19",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjE2MSwieSI6Ny41MDYsInoiOjYuNzc5fSwicm90YXRpb24iOnsieCI6MC4wMzcsInkiOjEuNDU0LCJ6IjotMi45MzR9fQ=="
+   },
+   {
+    "game_door_id": "door-24-lower",
+    "label": "lower face, cube 24",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjUxMSwieSI6MTUuMzA1LCJ6Ijo5LjU2Nn0sInJvdGF0aW9uIjp7IngiOjAuMzk3LCJ5IjowLjY2NiwieiI6My4xMDN9fQ=="
+   },
+   {
+    "game_door_id": "door-25-east",
+    "label": "east face, cube 25",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo4LjMxNywieSI6MTEuNjQ3LCJ6IjotMS4zNjZ9LCJyb3RhdGlvbiI6eyJ4IjotMC4zOTIsInkiOjAuOTQzLCJ6IjotMi45MDN9fQ=="
+   },
+   {
+    "game_door_id": "door-30-upper",
+    "label": "upper face, cube 30",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjowLjc5OSwieSI6MTEuMDU2LCJ6Ijo0LjA2M30sInJvdGF0aW9uIjp7IngiOi0xLjI2OCwieSI6LTEuMzc1LCJ6IjoyLjgwNn19"
+   },
+   {
+    "game_door_id": "door-33-lower",
+    "label": "lower face, cube 33",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjE4NCwieSI6MTMuNjk5LCJ6IjoxLjQyNH0sInJvdGF0aW9uIjp7IngiOjAuMjE3LCJ5IjoxLjE1LCJ6IjoyLjUyNn19"
+   },
+   {
+    "game_door_id": "door-34-north",
+    "label": "north face, cube 34",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC42NjksInkiOjEyLjMwNCwieiI6LTEuODYxfSwicm90YXRpb24iOnsieCI6LTAuODM4LCJ5IjotMy4wOTQsInoiOi0yLjc4OH19"
+   },
+   {
+    "game_door_id": "door-35-south",
+    "label": "south face, cube 35",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjY1NiwieSI6LTMuNDI0LCJ6IjowLjY4OH0sInJvdGF0aW9uIjp7IngiOjAuMDkxLCJ5IjowLjIwNywieiI6MS43NzV9fQ=="
+   },
+   {
+    "game_door_id": "door-36-south",
+    "label": "south face, cube 36",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo4LjUwOSwieSI6OS40NjYsInoiOjMuODJ9LCJyb3RhdGlvbiI6eyJ4IjotMC42NDgsInkiOi0wLjIwMiwieiI6MC4zNzV9fQ=="
+   },
+   {
+    "game_door_id": "door-40-south",
+    "label": "south face, cube 40",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC4zMTQsInkiOjUuMDg3LCJ6Ijo3LjE3fSwicm90YXRpb24iOnsieCI6MC42MjIsInkiOjAuNDY3LCJ6IjotMi40OTh9fQ=="
+   },
+   {
+    "game_door_id": "door-43-lower",
+    "label": "lower face, cube 43",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMy4wNTYsInkiOjEyLjA1OSwieiI6MH0sInJvdGF0aW9uIjp7IngiOjAuMzQ3LCJ5IjotMS41NzEsInoiOi0zLjE0Mn19"
+   },
+   {
+    "game_door_id": "door-44-lower",
+    "label": "lower face, cube 44",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy4zMjUsInkiOjE2LjE2MywieiI6NS4xNDJ9LCJyb3RhdGlvbiI6eyJ4IjowLjMxNSwieSI6MS4yMjgsInoiOjIuNTUxfX0="
+   },
+   {
+    "game_door_id": "door-48-south",
+    "label": "south face, cube 48",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNi40MjgsInkiOjQuMTgsInoiOjYuOTgyfSwicm90YXRpb24iOnsieCI6MC4zODIsInkiOjAuMDg4LCJ6IjoxLjkwNH19"
+   },
+   {
+    "game_door_id": "door-55-upper",
+    "label": "upper face, cube 55",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMC43MzMsInkiOjEyLjA1OSwieiI6Mi41NDF9LCJyb3RhdGlvbiI6eyJ4IjotMC44MDMsInkiOjAuMzg0LCJ6IjotMi4wODV9fQ=="
+   },
+   {
+    "game_door_id": "door-56-west",
+    "label": "west face, cube 56",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNC4yODQsInkiOjkuNzg1LCJ6IjoxMS44MzZ9LCJyb3RhdGlvbiI6eyJ4IjotMC4yMTcsInkiOi0wLjQxOSwieiI6MS44NH19"
+   },
+   {
+    "game_door_id": "door-59-east",
+    "label": "east face, cube 59",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjUwMiwieSI6MTYuNDIzLCJ6IjoxMC4yNX0sInJvdGF0aW9uIjp7IngiOi0wLjQxLCJ5IjoxLjQ1NywieiI6Mi44NzF9fQ=="
+   },
+   {
+    "game_door_id": "door-60-east",
+    "label": "east face, cube 60",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjA2NiwieSI6MTEuMDQxLCJ6Ijo3LjE5Nn0sInJvdGF0aW9uIjp7IngiOi0wLjMyMywieSI6MS40NDEsInoiOjIuODU5fX0="
+   },
+   {
+    "game_door_id": "door-66-north",
+    "label": "north face, cube 66",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy4xMjUsInkiOjE0LjM1MywieiI6LTIuNDA5fSwicm90YXRpb24iOnsieCI6LTAuODczLCJ5IjotMi42OCwieiI6My4wNDF9fQ=="
+   },
+   {
+    "game_door_id": "door-67-east",
+    "label": "east face, cube 67",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNS45OTQsInkiOjE3LjM1NSwieiI6Ni4wOTN9LCJyb3RhdGlvbiI6eyJ4IjotMS4wMzIsInkiOi0yLjY1LCJ6IjotMi42MX19"
+   },
+   {
+    "game_door_id": "door-68-east",
+    "label": "east face, cube 68",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC4wNjMsInkiOjguMzcyLCJ6Ijo1LjUwN30sInJvdGF0aW9uIjp7IngiOjAuNjIyLCJ5IjoxLjkyOCwieiI6Mi44OTR9fQ=="
+   },
+   {
+    "game_door_id": "door-70-west",
+    "label": "west face, cube 70",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo2LjI3MywieSI6MTAuMjMxLCJ6Ijo3LjQxNn0sInJvdGF0aW9uIjp7IngiOjEuMTQ1LCJ5IjoxLjA1LCJ6IjotMC44MDN9fQ=="
+   },
+   {
+    "game_door_id": "door-73-south",
+    "label": "south face, cube 73",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMi4xNTMsInkiOjE2LjMzOSwieiI6MS43OTl9LCJyb3RhdGlvbiI6eyJ4IjotMC40NzYsInkiOi0wLjY1MywieiI6MS45M319"
+   },
+   {
+    "game_door_id": "door-74-north",
+    "label": "north face, cube 74",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy41MjEsInkiOjEuMTIzLCJ6IjoxMC4xMjR9LCJyb3RhdGlvbiI6eyJ4IjoxLjQ1OSwieSI6MS43MjYsInoiOjIuOTQyfX0="
+   },
+   {
+    "game_door_id": "door-75-south",
+    "label": "south face, cube 75",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjAwNiwieSI6NC42NzEsInoiOjExLjI1NX0sInJvdGF0aW9uIjp7IngiOjAuMjkxLCJ5IjotMC40NjYsInoiOjEuMTg3fX0="
+   },
+   {
+    "game_door_id": "door-76-north",
+    "label": "north face, cube 76",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxLjkxMywieSI6MTQuODUyLCJ6IjoyLjY0NH0sInJvdGF0aW9uIjp7IngiOi0wLjczMywieSI6LTIuNTE1LCJ6IjotMi44MTl9fQ=="
+   },
+   {
+    "game_door_id": "door-78-west",
+    "label": "west face, cube 78",
+    "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMi4yOTMsInkiOjUuNDMsInoiOjEyLjE2N30sInJvdGF0aW9uIjp7IngiOi0wLjc3OSwieSI6LTAuNTM5LCJ6IjoyLjU5NX19"
+   }
+  ]
  }
 ]
