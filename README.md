@@ -70,6 +70,8 @@ A room's depth comes from its URL: see `ROOM_DEPTHS` in `main.py`. If no room ex
 
 Doors already opened keep their destination. To start over, reset the level seed on the same page. It forgets the player's path but keeps their token, since that token also owns their registered rooms.
 
+Each path has a **seed**, a random name that is replaced when it's reset. The Solid levels receive it when a player arrives, as `#bz_seed=` on the URL, and chalk the doors that player has used. When the seed changes, or `/seeds/{seed}` says it is no longer current, they wipe the chalk off.
+
 ### API overview
 
 | Endpoint | Method | Description |
@@ -79,6 +81,7 @@ Doors already opened keep their destination. To start over, reset the level seed
 | `/settings` | GET | Read a player's settings |
 | `/settings` | PUT | Set a player's depth (1–4) |
 | `/settings/reset` | POST | Forget every door a player has opened |
+| `/seeds/{seed}` | GET | Whether a seed is still current |
 | `/rooms` | POST | Register a new room (public, token-authenticated) |
 | `/register` | DELETE | Deactivate a room (owner token) |
 | `/doors` | GET | List active rooms owned by a token |
