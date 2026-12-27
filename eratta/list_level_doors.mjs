@@ -23,6 +23,7 @@ const entry = `
   export { listMazeDoors } from "./src/utils/doorUtils";
   export { generateStack } from "./src/utils/stackGenerator";
   export { listStackDoors } from "./src/render/stackLayout";
+  export { generateHoneycomb, listHoneycombDoors } from "./src/utils/honeycomb";
   export { DEFAULT_LEVEL_CONFIG } from "./src/types/LevelConfig";
 `;
 const bundle = await build({
@@ -102,7 +103,10 @@ const rooms = targets.map((target) => {
   // listMazeDoors builds its URLs from window.location.
   globalThis.window = { location: { origin, pathname } };
   let doors;
-  if (config.layers) {
+  if (config.hyperbolic) {
+    // No walls to speak of, and no north. The doors say where they are themselves.
+    doors = m.listHoneycombDoors(m.generateHoneycomb(seed, config.hyperbolic), seed);
+  } else if (config.layers) {
     // Levels with several storeys have their own generator.
     doors = m.listStackDoors(m.generateStack(seed, config, config.layers, CELL_SIZE), seed);
   } else {
@@ -118,7 +122,7 @@ const rooms = targets.map((target) => {
     url: origin + pathname,
     doors: doors.map((d) => ({
       game_door_id: d.id,
-      label: `${d.direction} wall, cell (${d.cell.x}, ${d.cell.z})`,
+      label: d.label ?? `${d.direction} wall, cell (${d.cell.x}, ${d.cell.z})`,
       dest_url: d.dest_url,
     })),
   };
