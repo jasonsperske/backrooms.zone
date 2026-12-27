@@ -18,6 +18,7 @@ const entry = `
   export { applyOpenPlan } from "./src/utils/openPlan";
   export { openArches } from "./src/utils/arches";
   export { carveRelief, guaranteeDoors } from "./src/utils/relief";
+  export { applyPlan } from "./src/utils/floorplan";
   export { loosenWalls } from "./src/utils/restless";
   export { listMazeDoors } from "./src/utils/doorUtils";
   export { generateStack } from "./src/utils/stackGenerator";
@@ -75,11 +76,13 @@ function buildMaze(config, seed, wallHeight) {
     : undefined;
   const arches = config.arches ? m.openArches(grid, seed ^ 0xa5c4, config.arches, relief) : undefined;
   if (relief) m.guaranteeDoors(grid, relief, seed ^ 0xd00d, arches);
+  // Rooms drawn by hand. The columns it takes out don't matter to a door.
+  const plan = config.plan ? m.applyPlan(grid, seed ^ 0x9147, config.plan, [], CELL_SIZE) : undefined;
   // Takes the walls that move out of the grid, so no door is ever on one
   if (config.restless && !relief && !chambers) {
     m.loosenWalls(grid, seed ^ 0x4e57, config.restless, CELL_SIZE);
   }
-  return { grid, rules: relief?.doors };
+  return { grid, rules: plan?.rules ?? relief?.doors };
 }
 
 const targets = fs
