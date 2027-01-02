@@ -25,15 +25,23 @@ DB_PATH = os.environ.get("DB_PATH", "backrooms.db")
 # How far a room has drifted from the core Backrooms. A player's depth setting is
 # the deepest level their doors may open to. Names and copy live in settings.html.
 DEPTH_SOLID = 1       # the VR-capable level engine
-DEPTH_FLICKERING = 2  # retro
+DEPTH_FLICKERING = 2  # retro, and levels that are not what they look like
 DEPTH_UNMAPPED = 3    # everything we don't recognize, including player submissions
 DEPTH_DISSOLVED = 4   # text only
 
 ROOM_DEPTHS = {  # URL prefix: depth
     "https://jasonsperske.github.io/level/": DEPTH_SOLID,
+    "https://jasonsperske.github.io/sinister/": DEPTH_FLICKERING,
     "https://jasonsperske.github.io/doom/": DEPTH_FLICKERING,
     "https://docs.google.com/": DEPTH_DISSOLVED,
 }
+
+
+# The level engine, at any depth. These mark the doors a player has used.
+LEVEL_PREFIXES = (
+    "https://jasonsperske.github.io/level/",
+    "https://jasonsperske.github.io/sinister/",
+)
 
 
 def room_depth(url: str) -> int:
@@ -156,7 +164,7 @@ def _user_seed(token: str, conn: sqlite3.Connection) -> str:
 
 def _resolved(token: str, destination: str, conn: sqlite3.Connection) -> dict:
     """Only our own levels are told the seed: they mark the doors a player has used."""
-    if room_depth(destination) != DEPTH_SOLID:
+    if not destination.startswith(LEVEL_PREFIXES):
         return {"destination": destination}
     return {"destination": destination, "seed": _user_seed(token, conn)}
 

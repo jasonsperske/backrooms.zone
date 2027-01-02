@@ -12623,5 +12623,1115 @@
     "dest_url": "https://jasonsperske.github.io/level/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMi4yOTMsInkiOjUuNDMsInoiOjEyLjE2N30sInJvdGF0aW9uIjp7IngiOi0wLjc3OSwieSI6LTAuNTM5LCJ6IjoyLjU5NX19"
    }
   ]
+ },
+ {
+  "url": "https://jasonsperske.github.io/sinister/38/relativity/",
+  "doors": [
+   {
+    "game_door_id": "door-0-lower",
+    "label": "lower face, cube 0",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMi4yNjQsInkiOi0xLjE5MSwieiI6MH0sInJvdGF0aW9uIjp7IngiOjEuNDkzLCJ5IjotMS41NzEsInoiOi0zLjE0Mn19"
+   },
+   {
+    "game_door_id": "door-1-north",
+    "label": "north face, cube 1",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo2Ljc0OSwieSI6MCwieiI6LTAuODM4fSwicm90YXRpb24iOnsieCI6MCwieSI6Mi45NDQsInoiOi0xLjU3MX19"
+   },
+   {
+    "game_door_id": "door-2-west",
+    "label": "west face, cube 2",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMC45NzgsInkiOjQuODY5LCJ6IjotMS44Nn0sInJvdGF0aW9uIjp7IngiOi0wLjE1MiwieSI6LTEuNjI5LCJ6IjotMS44MTd9fQ=="
+   },
+   {
+    "game_door_id": "door-6-north",
+    "label": "north face, cube 6",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjQyNCwieSI6Ny42NTYsInoiOi0wLjY4OH0sInJvdGF0aW9uIjp7IngiOi0wLjIwNiwieSI6My4wNDgsInoiOjIuOTU2fX0="
+   },
+   {
+    "game_door_id": "door-9-south",
+    "label": "south face, cube 9",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxLjM3OSwieSI6My42MDksInoiOjcuMDEzfSwicm90YXRpb24iOnsieCI6MC4zMTYsInkiOi0wLjEyNSwieiI6MS44MDF9fQ=="
+   },
+   {
+    "game_door_id": "door-10-south",
+    "label": "south face, cube 10",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo5LjE3LCJ5Ijo0LjczNiwieiI6My4yM30sInJvdGF0aW9uIjp7IngiOi0wLjQ3MiwieSI6MC40NSwieiI6MS4yMzJ9fQ=="
+   },
+   {
+    "game_door_id": "door-14-north",
+    "label": "north face, cube 14",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo1Ljk4NiwieSI6Mi42NzcsInoiOjcuNzkzfSwicm90YXRpb24iOnsieCI6LTAuMzQxLCJ5IjoyLjIyNywieiI6LTEuMjA3fX0="
+   },
+   {
+    "game_door_id": "door-18-south",
+    "label": "south face, cube 18",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo0LjYxMiwieSI6OC4xMzQsInoiOjcuMzQ2fSwicm90YXRpb24iOnsieCI6LTAuNTUyLCJ5IjotMC43NDksInoiOjIuNjMzfX0="
+   },
+   {
+    "game_door_id": "door-19-south",
+    "label": "south face, cube 19",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjE2MSwieSI6Ny41MDYsInoiOjYuNzc5fSwicm90YXRpb24iOnsieCI6MC4wMzcsInkiOjEuNDU0LCJ6IjotMi45MzR9fQ=="
+   },
+   {
+    "game_door_id": "door-24-lower",
+    "label": "lower face, cube 24",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjUxMSwieSI6MTUuMzA1LCJ6Ijo5LjU2Nn0sInJvdGF0aW9uIjp7IngiOjAuMzk3LCJ5IjowLjY2NiwieiI6My4xMDN9fQ=="
+   },
+   {
+    "game_door_id": "door-25-east",
+    "label": "east face, cube 25",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo4LjMxNywieSI6MTEuNjQ3LCJ6IjotMS4zNjZ9LCJyb3RhdGlvbiI6eyJ4IjotMC4zOTIsInkiOjAuOTQzLCJ6IjotMi45MDN9fQ=="
+   },
+   {
+    "game_door_id": "door-30-upper",
+    "label": "upper face, cube 30",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjowLjc5OSwieSI6MTEuMDU2LCJ6Ijo0LjA2M30sInJvdGF0aW9uIjp7IngiOi0xLjI2OCwieSI6LTEuMzc1LCJ6IjoyLjgwNn19"
+   },
+   {
+    "game_door_id": "door-33-lower",
+    "label": "lower face, cube 33",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjE4NCwieSI6MTMuNjk5LCJ6IjoxLjQyNH0sInJvdGF0aW9uIjp7IngiOjAuMjE3LCJ5IjoxLjE1LCJ6IjoyLjUyNn19"
+   },
+   {
+    "game_door_id": "door-34-north",
+    "label": "north face, cube 34",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC42NjksInkiOjEyLjMwNCwieiI6LTEuODYxfSwicm90YXRpb24iOnsieCI6LTAuODM4LCJ5IjotMy4wOTQsInoiOi0yLjc4OH19"
+   },
+   {
+    "game_door_id": "door-35-south",
+    "label": "south face, cube 35",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjY1NiwieSI6LTMuNDI0LCJ6IjowLjY4OH0sInJvdGF0aW9uIjp7IngiOjAuMDkxLCJ5IjowLjIwNywieiI6MS43NzV9fQ=="
+   },
+   {
+    "game_door_id": "door-36-south",
+    "label": "south face, cube 36",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo4LjUwOSwieSI6OS40NjYsInoiOjMuODJ9LCJyb3RhdGlvbiI6eyJ4IjotMC42NDgsInkiOi0wLjIwMiwieiI6MC4zNzV9fQ=="
+   },
+   {
+    "game_door_id": "door-40-south",
+    "label": "south face, cube 40",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC4zMTQsInkiOjUuMDg3LCJ6Ijo3LjE3fSwicm90YXRpb24iOnsieCI6MC42MjIsInkiOjAuNDY3LCJ6IjotMi40OTh9fQ=="
+   },
+   {
+    "game_door_id": "door-43-lower",
+    "label": "lower face, cube 43",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMy4wNTYsInkiOjEyLjA1OSwieiI6MH0sInJvdGF0aW9uIjp7IngiOjAuMzQ3LCJ5IjotMS41NzEsInoiOi0zLjE0Mn19"
+   },
+   {
+    "game_door_id": "door-44-lower",
+    "label": "lower face, cube 44",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy4zMjUsInkiOjE2LjE2MywieiI6NS4xNDJ9LCJyb3RhdGlvbiI6eyJ4IjowLjMxNSwieSI6MS4yMjgsInoiOjIuNTUxfX0="
+   },
+   {
+    "game_door_id": "door-48-south",
+    "label": "south face, cube 48",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNi40MjgsInkiOjQuMTgsInoiOjYuOTgyfSwicm90YXRpb24iOnsieCI6MC4zODIsInkiOjAuMDg4LCJ6IjoxLjkwNH19"
+   },
+   {
+    "game_door_id": "door-55-upper",
+    "label": "upper face, cube 55",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMC43MzMsInkiOjEyLjA1OSwieiI6Mi41NDF9LCJyb3RhdGlvbiI6eyJ4IjotMC44MDMsInkiOjAuMzg0LCJ6IjotMi4wODV9fQ=="
+   },
+   {
+    "game_door_id": "door-56-west",
+    "label": "west face, cube 56",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNC4yODQsInkiOjkuNzg1LCJ6IjoxMS44MzZ9LCJyb3RhdGlvbiI6eyJ4IjotMC4yMTcsInkiOi0wLjQxOSwieiI6MS44NH19"
+   },
+   {
+    "game_door_id": "door-59-east",
+    "label": "east face, cube 59",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjUwMiwieSI6MTYuNDIzLCJ6IjoxMC4yNX0sInJvdGF0aW9uIjp7IngiOi0wLjQxLCJ5IjoxLjQ1NywieiI6Mi44NzF9fQ=="
+   },
+   {
+    "game_door_id": "door-60-east",
+    "label": "east face, cube 60",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjozLjA2NiwieSI6MTEuMDQxLCJ6Ijo3LjE5Nn0sInJvdGF0aW9uIjp7IngiOi0wLjMyMywieSI6MS40NDEsInoiOjIuODU5fX0="
+   },
+   {
+    "game_door_id": "door-66-north",
+    "label": "north face, cube 66",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy4xMjUsInkiOjE0LjM1MywieiI6LTIuNDA5fSwicm90YXRpb24iOnsieCI6LTAuODczLCJ5IjotMi42OCwieiI6My4wNDF9fQ=="
+   },
+   {
+    "game_door_id": "door-67-east",
+    "label": "east face, cube 67",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxNS45OTQsInkiOjE3LjM1NSwieiI6Ni4wOTN9LCJyb3RhdGlvbiI6eyJ4IjotMS4wMzIsInkiOi0yLjY1LCJ6IjotMi42MX19"
+   },
+   {
+    "game_door_id": "door-68-east",
+    "label": "east face, cube 68",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMC4wNjMsInkiOjguMzcyLCJ6Ijo1LjUwN30sInJvdGF0aW9uIjp7IngiOjAuNjIyLCJ5IjoxLjkyOCwieiI6Mi44OTR9fQ=="
+   },
+   {
+    "game_door_id": "door-70-west",
+    "label": "west face, cube 70",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo2LjI3MywieSI6MTAuMjMxLCJ6Ijo3LjQxNn0sInJvdGF0aW9uIjp7IngiOjEuMTQ1LCJ5IjoxLjA1LCJ6IjotMC44MDN9fQ=="
+   },
+   {
+    "game_door_id": "door-73-south",
+    "label": "south face, cube 73",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjotMi4xNTMsInkiOjE2LjMzOSwieiI6MS43OTl9LCJyb3RhdGlvbiI6eyJ4IjotMC40NzYsInkiOi0wLjY1MywieiI6MS45M319"
+   },
+   {
+    "game_door_id": "door-74-north",
+    "label": "north face, cube 74",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMy41MjEsInkiOjEuMTIzLCJ6IjoxMC4xMjR9LCJyb3RhdGlvbiI6eyJ4IjoxLjQ1OSwieSI6MS43MjYsInoiOjIuOTQyfX0="
+   },
+   {
+    "game_door_id": "door-75-south",
+    "label": "south face, cube 75",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4Ijo3LjAwNiwieSI6NC42NzEsInoiOjExLjI1NX0sInJvdGF0aW9uIjp7IngiOjAuMjkxLCJ5IjotMC40NjYsInoiOjEuMTg3fX0="
+   },
+   {
+    "game_door_id": "door-76-north",
+    "label": "north face, cube 76",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxLjkxMywieSI6MTQuODUyLCJ6IjoyLjY0NH0sInJvdGF0aW9uIjp7IngiOi0wLjczMywieSI6LTIuNTE1LCJ6IjotMi44MTl9fQ=="
+   },
+   {
+    "game_door_id": "door-78-west",
+    "label": "west face, cube 78",
+    "dest_url": "https://jasonsperske.github.io/sinister/38/relativity/?hash=eyJzZWVkIjo0Mjc0MDU4MjU2LCJwb3NpdGlvbiI6eyJ4IjoxMi4yOTMsInkiOjUuNDMsInoiOjEyLjE2N30sInJvdGF0aW9uIjp7IngiOi0wLjc3OSwieSI6LTAuNTM5LCJ6IjoyLjU5NX19"
+   }
+  ]
+ },
+ {
+  "url": "https://jasonsperske.github.io/sinister/21/gallery/",
+  "doors": [
+   {
+    "game_door_id": "door-west-0-9",
+    "label": "west wall, cell (0, 9)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6Mzh9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-0-13",
+    "label": "west wall, cell (0, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6NTR9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-0-16",
+    "label": "west wall, cell (0, 16)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6NjZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-0-21",
+    "label": "west wall, cell (0, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6ODZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-1-7",
+    "label": "east wall, cell (1, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2LjUsInkiOjEuNywieiI6MzB9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-1-19",
+    "label": "north wall, cell (1, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2LCJ5IjoxLjcsInoiOjc3LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-1-21",
+    "label": "east wall, cell (1, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2LjUsInkiOjEuNywieiI6ODZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-2-5",
+    "label": "south wall, cell (2, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6IjoyMi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-3-16",
+    "label": "north wall, cell (3, 16)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxNCwieSI6MS43LCJ6Ijo2NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-3-23",
+    "label": "south wall, cell (3, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxNCwieSI6MS43LCJ6Ijo5NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-4-19",
+    "label": "east wall, cell (4, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxOC41LCJ5IjoxLjcsInoiOjc4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-5-0",
+    "label": "north wall, cell (5, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoyMiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-5-11",
+    "label": "west wall, cell (5, 11)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoyMS41LCJ5IjoxLjcsInoiOjQ2fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-6-18",
+    "label": "east wall, cell (6, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoyNi41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-6-18",
+    "label": "west wall, cell (6, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoyNS41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-7-0",
+    "label": "west wall, cell (7, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoyOS41LCJ5IjoxLjcsInoiOjJ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-8-5",
+    "label": "north wall, cell (8, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjozNCwieSI6MS43LCJ6IjoyMS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-8-9",
+    "label": "north wall, cell (8, 9)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjozNCwieSI6MS43LCJ6IjozNy41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-10-17",
+    "label": "south wall, cell (10, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6Ijo3MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-10-21",
+    "label": "north wall, cell (10, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6Ijo4NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-11-0",
+    "label": "north wall, cell (11, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-11-14",
+    "label": "north wall, cell (11, 14)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6Ijo1Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-11-20",
+    "label": "north wall, cell (11, 20)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6Ijo4MS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-11-20",
+    "label": "east wall, cell (11, 20)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0Ni41LCJ5IjoxLjcsInoiOjgyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-12-13",
+    "label": "west wall, cell (12, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo0OS41LCJ5IjoxLjcsInoiOjU0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-12-15",
+    "label": "south wall, cell (12, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo1MCwieSI6MS43LCJ6Ijo2Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-13-6",
+    "label": "south wall, cell (13, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo1NCwieSI6MS43LCJ6IjoyNi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-13-7",
+    "label": "south wall, cell (13, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo1NCwieSI6MS43LCJ6IjozMC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-13-13",
+    "label": "south wall, cell (13, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo1NCwieSI6MS43LCJ6Ijo1NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-14-5",
+    "label": "west wall, cell (14, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo1Ny41LCJ5IjoxLjcsInoiOjIyfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-15-3",
+    "label": "south wall, cell (15, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6IjoxNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-15-24",
+    "label": "south wall, cell (15, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6Ijo5OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-15-25",
+    "label": "west wall, cell (15, 25)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2MS41LCJ5IjoxLjcsInoiOjEwMn0sInJvdGF0aW9uIjp7IngiOjAsInkiOi0xLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-16-6",
+    "label": "south wall, cell (16, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2NiwieSI6MS43LCJ6IjoyNi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-16-26",
+    "label": "north wall, cell (16, 26)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo2NiwieSI6MS43LCJ6IjoxMDUuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjMuMTQxNTkyNjUzNTg5NzkzLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-17-6",
+    "label": "north wall, cell (17, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3MCwieSI6MS43LCJ6IjoyNS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-18-12",
+    "label": "south wall, cell (18, 12)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo1MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-18-17",
+    "label": "south wall, cell (18, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo3MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-19-0",
+    "label": "east wall, cell (19, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3OC41LCJ5IjoxLjcsInoiOjJ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-19-22",
+    "label": "north wall, cell (19, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo4OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-19-26",
+    "label": "north wall, cell (19, 26)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6IjoxMDUuNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjMuMTQxNTkyNjUzNTg5NzkzLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-20-0",
+    "label": "north wall, cell (20, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-20-24",
+    "label": "east wall, cell (20, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4Mi41LCJ5IjoxLjcsInoiOjk4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-20-25",
+    "label": "east wall, cell (20, 25)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4Mi41LCJ5IjoxLjcsInoiOjEwMn0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-21-0",
+    "label": "south wall, cell (21, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4NiwieSI6MS43LCJ6IjoyLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-21-3",
+    "label": "north wall, cell (21, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4NiwieSI6MS43LCJ6IjoxMy41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-21-12",
+    "label": "south wall, cell (21, 12)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo4NiwieSI6MS43LCJ6Ijo1MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-22-2",
+    "label": "east wall, cell (22, 2)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo5MC41LCJ5IjoxLjcsInoiOjEwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-22-5",
+    "label": "south wall, cell (22, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo5MCwieSI6MS43LCJ6IjoyMi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-24-19",
+    "label": "north wall, cell (24, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo5OCwieSI6MS43LCJ6Ijo3Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-24-22",
+    "label": "north wall, cell (24, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo5OCwieSI6MS43LCJ6Ijo4OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-24-22",
+    "label": "west wall, cell (24, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4Ijo5Ny41LCJ5IjoxLjcsInoiOjkwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-26-2",
+    "label": "east wall, cell (26, 2)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxMDYuNSwieSI6MS43LCJ6IjoxMH0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-26-4",
+    "label": "south wall, cell (26, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxMDYsInkiOjEuNywieiI6MTguNX0sInJvdGF0aW9uIjp7IngiOjAsInkiOjAsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-26-5",
+    "label": "east wall, cell (26, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxMDYuNSwieSI6MS43LCJ6IjoyMn0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-26-16",
+    "label": "east wall, cell (26, 16)",
+    "dest_url": "https://jasonsperske.github.io/sinister/21/gallery/?hash=eyJzZWVkIjoyNjM2MTUzOTY1LCJwb3NpdGlvbiI6eyJ4IjoxMDYuNSwieSI6MS43LCJ6Ijo2Nn0sInJvdGF0aW9uIjp7IngiOjAsInkiOjEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   }
+  ]
+ },
+ {
+  "url": "https://jasonsperske.github.io/sinister/14/second-bell/",
+  "doors": [
+   {
+    "game_door_id": "door-west-0-2",
+    "label": "west wall, cell (0, 2)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6MTB9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-0-15",
+    "label": "west wall, cell (0, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxLjUsInkiOjEuNywieiI6NjJ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-0-18",
+    "label": "south wall, cell (0, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyLCJ5IjoxLjcsInoiOjc0LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-0-21",
+    "label": "east wall, cell (0, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyLjUsInkiOjEuNywieiI6ODZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-1-5",
+    "label": "south wall, cell (1, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2LCJ5IjoxLjcsInoiOjIyLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-1-6",
+    "label": "west wall, cell (1, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1LjUsInkiOjEuNywieiI6MjZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-1-7",
+    "label": "east wall, cell (1, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2LjUsInkiOjEuNywieiI6MzB9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-1-8",
+    "label": "south wall, cell (1, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2LCJ5IjoxLjcsInoiOjM0LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-1-17",
+    "label": "west wall, cell (1, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1LjUsInkiOjEuNywieiI6NzB9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-1-22",
+    "label": "north wall, cell (1, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2LCJ5IjoxLjcsInoiOjg5LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-2-3",
+    "label": "south wall, cell (2, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6IjoxNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-2-5",
+    "label": "east wall, cell (2, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMC41LCJ5IjoxLjcsInoiOjIyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-2-7",
+    "label": "south wall, cell (2, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6IjozMC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-2-8",
+    "label": "east wall, cell (2, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMC41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-2-20",
+    "label": "south wall, cell (2, 20)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6Ijo4Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-2-23",
+    "label": "west wall, cell (2, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5LjUsInkiOjEuNywieiI6OTR9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjotMS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-2-24",
+    "label": "south wall, cell (2, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMCwieSI6MS43LCJ6Ijo5OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-3-0",
+    "label": "north wall, cell (3, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNCwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-3-1",
+    "label": "north wall, cell (3, 1)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNCwieSI6MS43LCJ6Ijo1LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-3-3",
+    "label": "west wall, cell (3, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMy41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-3-16",
+    "label": "west wall, cell (3, 16)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxMy41LCJ5IjoxLjcsInoiOjY2fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-3-21",
+    "label": "north wall, cell (3, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNCwieSI6MS43LCJ6Ijo4NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-3-22",
+    "label": "east wall, cell (3, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNC41LCJ5IjoxLjcsInoiOjkwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-3-23",
+    "label": "east wall, cell (3, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNC41LCJ5IjoxLjcsInoiOjk0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-4-0",
+    "label": "north wall, cell (4, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-4-1",
+    "label": "south wall, cell (4, 1)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6Ijo2LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-4-4",
+    "label": "north wall, cell (4, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6IjoxNy41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-4-5",
+    "label": "north wall, cell (4, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6IjoyMS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-4-6",
+    "label": "north wall, cell (4, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6IjoyNS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-4-8",
+    "label": "south wall, cell (4, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOCwieSI6MS43LCJ6IjozNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-4-10",
+    "label": "east wall, cell (4, 10)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOC41LCJ5IjoxLjcsInoiOjQyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-4-13",
+    "label": "west wall, cell (4, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNy41LCJ5IjoxLjcsInoiOjU0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-4-15",
+    "label": "west wall, cell (4, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxNy41LCJ5IjoxLjcsInoiOjYyfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-4-17",
+    "label": "east wall, cell (4, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoxOC41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-5-8",
+    "label": "south wall, cell (5, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyMiwieSI6MS43LCJ6IjozNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-5-14",
+    "label": "south wall, cell (5, 14)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyMiwieSI6MS43LCJ6Ijo1OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-5-22",
+    "label": "west wall, cell (5, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyMS41LCJ5IjoxLjcsInoiOjkwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-6-0",
+    "label": "north wall, cell (6, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-6-8",
+    "label": "east wall, cell (6, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNi41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-6-9",
+    "label": "east wall, cell (6, 9)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNi41LCJ5IjoxLjcsInoiOjM4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-6-17",
+    "label": "east wall, cell (6, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNi41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-6-21",
+    "label": "north wall, cell (6, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNiwieSI6MS43LCJ6Ijo4NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-6-22",
+    "label": "west wall, cell (6, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyNS41LCJ5IjoxLjcsInoiOjkwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-7-10",
+    "label": "south wall, cell (7, 10)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozMCwieSI6MS43LCJ6Ijo0Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-7-14",
+    "label": "south wall, cell (7, 14)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozMCwieSI6MS43LCJ6Ijo1OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-7-14",
+    "label": "west wall, cell (7, 14)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyOS41LCJ5IjoxLjcsInoiOjU4fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-7-17",
+    "label": "south wall, cell (7, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozMCwieSI6MS43LCJ6Ijo3MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-7-18",
+    "label": "west wall, cell (7, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjoyOS41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-7-24",
+    "label": "south wall, cell (7, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozMCwieSI6MS43LCJ6Ijo5OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-8-1",
+    "label": "south wall, cell (8, 1)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNCwieSI6MS43LCJ6Ijo2LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-8-3",
+    "label": "west wall, cell (8, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozMy41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-8-9",
+    "label": "east wall, cell (8, 9)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNC41LCJ5IjoxLjcsInoiOjM4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-8-10",
+    "label": "east wall, cell (8, 10)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNC41LCJ5IjoxLjcsInoiOjQyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-8-11",
+    "label": "east wall, cell (8, 11)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNC41LCJ5IjoxLjcsInoiOjQ2fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-8-24",
+    "label": "north wall, cell (8, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNCwieSI6MS43LCJ6Ijo5Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-9-5",
+    "label": "north wall, cell (9, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOCwieSI6MS43LCJ6IjoyMS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-9-10",
+    "label": "east wall, cell (9, 10)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOC41LCJ5IjoxLjcsInoiOjQyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-9-14",
+    "label": "east wall, cell (9, 14)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOC41LCJ5IjoxLjcsInoiOjU4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-9-15",
+    "label": "south wall, cell (9, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOCwieSI6MS43LCJ6Ijo2Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-9-17",
+    "label": "west wall, cell (9, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozNy41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-9-19",
+    "label": "south wall, cell (9, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOCwieSI6MS43LCJ6Ijo3OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-9-24",
+    "label": "south wall, cell (9, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4IjozOCwieSI6MS43LCJ6Ijo5OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-10-0",
+    "label": "north wall, cell (10, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-10-4",
+    "label": "south wall, cell (10, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6IjoxOC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-10-15",
+    "label": "west wall, cell (10, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0MS41LCJ5IjoxLjcsInoiOjYyfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-10-24",
+    "label": "south wall, cell (10, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0MiwieSI6MS43LCJ6Ijo5OC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-11-6",
+    "label": "north wall, cell (11, 6)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6IjoyNS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-11-11",
+    "label": "north wall, cell (11, 11)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6Ijo0NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-11-11",
+    "label": "east wall, cell (11, 11)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0Ni41LCJ5IjoxLjcsInoiOjQ2fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-11-13",
+    "label": "south wall, cell (11, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6Ijo1NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-11-15",
+    "label": "south wall, cell (11, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0NiwieSI6MS43LCJ6Ijo2Mi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-12-0",
+    "label": "north wall, cell (12, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1MCwieSI6MS43LCJ6IjoxLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjozLjE0MTU5MjY1MzU4OTc5MywieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-12-23",
+    "label": "west wall, cell (12, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo0OS41LCJ5IjoxLjcsInoiOjk0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-13-4",
+    "label": "west wall, cell (13, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1My41LCJ5IjoxLjcsInoiOjE4fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-13-8",
+    "label": "east wall, cell (13, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1NC41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-13-22",
+    "label": "west wall, cell (13, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1My41LCJ5IjoxLjcsInoiOjkwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-13-24",
+    "label": "east wall, cell (13, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1NC41LCJ5IjoxLjcsInoiOjk4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-14-0",
+    "label": "south wall, cell (14, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1OCwieSI6MS43LCJ6IjoyLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-14-5",
+    "label": "west wall, cell (14, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1Ny41LCJ5IjoxLjcsInoiOjIyfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-14-18",
+    "label": "north wall, cell (14, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1OCwieSI6MS43LCJ6Ijo3My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-14-18",
+    "label": "east wall, cell (14, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo1OC41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-15-0",
+    "label": "east wall, cell (15, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2Mi41LCJ5IjoxLjcsInoiOjJ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-15-3",
+    "label": "south wall, cell (15, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6IjoxNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-15-20",
+    "label": "north wall, cell (15, 20)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6Ijo4MS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-15-21",
+    "label": "south wall, cell (15, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2MiwieSI6MS43LCJ6Ijo4Ni41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-15-23",
+    "label": "west wall, cell (15, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2MS41LCJ5IjoxLjcsInoiOjk0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-16-4",
+    "label": "north wall, cell (16, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2NiwieSI6MS43LCJ6IjoxNy41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-16-8",
+    "label": "west wall, cell (16, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2NS41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-16-23",
+    "label": "north wall, cell (16, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2NiwieSI6MS43LCJ6Ijo5My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-16-24",
+    "label": "east wall, cell (16, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2Ni41LCJ5IjoxLjcsInoiOjk4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-17-3",
+    "label": "west wall, cell (17, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo2OS41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-17-18",
+    "label": "south wall, cell (17, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3MCwieSI6MS43LCJ6Ijo3NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-17-23",
+    "label": "east wall, cell (17, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3MC41LCJ5IjoxLjcsInoiOjk0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-18-1",
+    "label": "south wall, cell (18, 1)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo2LjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-18-2",
+    "label": "south wall, cell (18, 2)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6IjoxMC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-18-13",
+    "label": "south wall, cell (18, 13)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo1NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-18-20",
+    "label": "north wall, cell (18, 20)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo4MS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-18-24",
+    "label": "north wall, cell (18, 24)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3NCwieSI6MS43LCJ6Ijo5Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-19-11",
+    "label": "south wall, cell (19, 11)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo0Ni41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-19-12",
+    "label": "south wall, cell (19, 12)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo1MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-19-16",
+    "label": "south wall, cell (19, 16)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo2Ni41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-19-18",
+    "label": "south wall, cell (19, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OCwieSI6MS43LCJ6Ijo3NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-19-18",
+    "label": "east wall, cell (19, 18)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OC41LCJ5IjoxLjcsInoiOjc0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-19-21",
+    "label": "east wall, cell (19, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo3OC41LCJ5IjoxLjcsInoiOjg2fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-20-5",
+    "label": "north wall, cell (20, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6IjoyMS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-20-7",
+    "label": "north wall, cell (20, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6IjoyOS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-20-15",
+    "label": "west wall, cell (20, 15)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4MS41LCJ5IjoxLjcsInoiOjYyfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-20-17",
+    "label": "east wall, cell (20, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4Mi41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-20-17",
+    "label": "west wall, cell (20, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4MS41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-south-20-23",
+    "label": "south wall, cell (20, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4MiwieSI6MS43LCJ6Ijo5NC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-21-3",
+    "label": "east wall, cell (21, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4Ni41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-west-21-8",
+    "label": "west wall, cell (21, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4NS41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-21-19",
+    "label": "north wall, cell (21, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4NiwieSI6MS43LCJ6Ijo3Ny41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-north-21-23",
+    "label": "north wall, cell (21, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo4NiwieSI6MS43LCJ6Ijo5My41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-22-0",
+    "label": "south wall, cell (22, 0)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5MCwieSI6MS43LCJ6IjoyLjV9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjowLCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-north-22-3",
+    "label": "north wall, cell (22, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5MCwieSI6MS43LCJ6IjoxMy41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-south-22-12",
+    "label": "south wall, cell (22, 12)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5MCwieSI6MS43LCJ6Ijo1MC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-22-22",
+    "label": "north wall, cell (22, 22)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5MCwieSI6MS43LCJ6Ijo4OS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-23-4",
+    "label": "east wall, cell (23, 4)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5NC41LCJ5IjoxLjcsInoiOjE4fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-23-5",
+    "label": "south wall, cell (23, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5NCwieSI6MS43LCJ6IjoyMi41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-23-7",
+    "label": "east wall, cell (23, 7)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5NC41LCJ5IjoxLjcsInoiOjMwfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-south-23-8",
+    "label": "south wall, cell (23, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5NCwieSI6MS43LCJ6IjozNC41fSwicm90YXRpb24iOnsieCI6MCwieSI6MCwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-23-17",
+    "label": "west wall, cell (23, 17)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5My41LCJ5IjoxLjcsInoiOjcwfSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-west-23-19",
+    "label": "west wall, cell (23, 19)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5My41LCJ5IjoxLjcsInoiOjc4fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-north-23-21",
+    "label": "north wall, cell (23, 21)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5NCwieSI6MS43LCJ6Ijo4NS41fSwicm90YXRpb24iOnsieCI6MCwieSI6My4xNDE1OTI2NTM1ODk3OTMsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-east-24-1",
+    "label": "east wall, cell (24, 1)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5OC41LCJ5IjoxLjcsInoiOjZ9LCJyb3RhdGlvbiI6eyJ4IjowLCJ5IjoxLjU3MDc5NjMyNjc5NDg5NjYsInoiOjB9fQ=="
+   },
+   {
+    "game_door_id": "door-west-24-3",
+    "label": "west wall, cell (24, 3)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5Ny41LCJ5IjoxLjcsInoiOjE0fSwicm90YXRpb24iOnsieCI6MCwieSI6LTEuNTcwNzk2MzI2Nzk0ODk2NiwieiI6MH19"
+   },
+   {
+    "game_door_id": "door-east-24-5",
+    "label": "east wall, cell (24, 5)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5OC41LCJ5IjoxLjcsInoiOjIyfSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-24-8",
+    "label": "east wall, cell (24, 8)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5OC41LCJ5IjoxLjcsInoiOjM0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   },
+   {
+    "game_door_id": "door-east-24-23",
+    "label": "east wall, cell (24, 23)",
+    "dest_url": "https://jasonsperske.github.io/sinister/14/second-bell/?hash=eyJzZWVkIjozOTk2NzE4ODE1LCJwb3NpdGlvbiI6eyJ4Ijo5OC41LCJ5IjoxLjcsInoiOjk0fSwicm90YXRpb24iOnsieCI6MCwieSI6MS41NzA3OTYzMjY3OTQ4OTY2LCJ6IjowfX0="
+   }
+  ]
  }
 ]

@@ -196,6 +196,21 @@ def test_only_our_own_levels_are_told_the_seed(client):
     assert client.post("/door/resolve", json={"token": "player"}).json() == {"destination": ROOM}
 
 
+SINISTER = "https://jasonsperske.github.io/sinister/38/relativity/"
+
+
+def test_sinister_levels_wait_for_players_who_ask(client):
+    assert add_room(client, SINISTER).status_code == 403
+    for url in (f"{LEVEL}x/", SINISTER):
+        assert admin("register", url).returncode == 0
+    enter = lambda: client.post("/door/resolve", json={"token": "player"}).json()
+    assert {enter()["destination"] for _ in range(40)} == {f"{LEVEL}x/"}
+    assert client.put("/settings", json={"token": "player", "depth": 2}).status_code == 200
+    seen = [enter() for _ in range(60)]
+    assert {r["destination"] for r in seen} == {f"{LEVEL}x/", SINISTER}
+    assert all(r["seed"] for r in seen)
+
+
 def test_players_from_before_seeds_get_one(client, tmp_path):
     import sqlite3
     db = sqlite3.connect(tmp_path / "test.db")

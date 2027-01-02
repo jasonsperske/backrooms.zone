@@ -93,13 +93,13 @@ const targets = fs
   .filter((l) => l && !l.startsWith("#"));
 
 const rooms = targets.map((target) => {
-  const [level, seedName] = target.split("/");
-  const config = {
-    ...m.DEFAULT_LEVEL_CONFIG,
-    ...JSON.parse(fs.readFileSync(path.join(mazeDir, `public/static/level/${level}.json`), "utf-8")),
-  };
+  // "sinister/38/relativity" is level 38 with a few things changed, at an address of its own
+  const sinister = target.startsWith("sinister/");
+  const [level, seedName] = target.replace("sinister/", "").split("/");
+  const read = (kind) => JSON.parse(fs.readFileSync(path.join(mazeDir, `public/static/${kind}/${level}.json`), "utf-8"));
+  const config = { ...m.DEFAULT_LEVEL_CONFIG, ...read("level"), ...(sinister && read("sinister")) };
   const seed = seedFromString(seedName);
-  const pathname = `/level/${target}/`;
+  const pathname = sinister ? `/${target}/` : `/level/${target}/`;
   // listMazeDoors builds its URLs from window.location.
   globalThis.window = { location: { origin, pathname } };
   let doors;

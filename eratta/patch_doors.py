@@ -62,6 +62,9 @@ NEW_ROOMS = {
     "/level/36/negative/": ("Leave the Light Off", None, "horror"),
     "/level/37/same-room/": ("One Thing Is Different", None, "puzzle"),
     "/level/38/relativity/": ("Escher", None, "liminal"),
+    "/sinister/38/relativity/": ("Escher", None, "horror"),
+    "/sinister/21/gallery/": ("Please Do Not Touch", None, "horror"),
+    "/sinister/14/second-bell/": ("After the Bell", None, "horror"),
 }
 # New rooms get the same owner as this one, so they show up in manage-doors.
 OWNER_FROM = "/level/0/house/"
