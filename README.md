@@ -62,7 +62,7 @@ Not every room is equally real. In **Edit > Preferences** a player picks how far
 | Depth | Name | What's there |
 |---|---|---|
 | 1 | Solid (default) | The core Backrooms: levels on the VR-capable engine |
-| 2 | Flickering | Retro rooms |
+| 2 | Flickering | Retro rooms, and levels that pass for Solid ones and are not safe |
 | 3 | Unmapped | Any room we don't recognize, including new submissions |
 | 4 | Dissolved | Text |
 
@@ -70,7 +70,7 @@ A room's depth comes from its URL: see `ROOM_DEPTHS` in `main.py`. If no room ex
 
 Doors already opened keep their destination. To start over, reset the level seed on the same page. It forgets the player's path but keeps their token, since that token also owns their registered rooms.
 
-Each path has a **seed**, a random name that is replaced when it's reset. The Solid levels receive it when a player arrives, as `#bz_seed=` on the URL, and chalk the doors that player has used. When the seed changes, or `/seeds/{seed}` says it is no longer current, they wipe the chalk off.
+Each path has a **seed**, a random name that is replaced when it's reset. The levels receive it, Solid or sinister, when a player arrives, as `#bz_seed=` on the URL, and chalk the doors that player has used. When the seed changes, or `/seeds/{seed}` says it is no longer current, they wipe the chalk off.
 
 ### API overview
 
